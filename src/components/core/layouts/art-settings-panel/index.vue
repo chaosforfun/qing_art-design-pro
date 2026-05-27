@@ -9,13 +9,13 @@
       <!-- 菜单布局 -->
       <MenuLayoutSettings />
       <!-- 菜单风格 -->
-      <MenuStyleSettings />
+      <!-- <MenuStyleSettings /> -->
       <!-- 系统主题色 -->
-      <ColorSettings />
+      <!-- <ColorSettings /> -->
       <!-- 盒子样式 -->
-      <BoxStyleSettings />
+      <!-- <BoxStyleSettings /> -->
       <!-- 容器宽度 -->
-      <ContainerSettings />
+      <!-- <ContainerSettings /> -->
       <!-- 基础配置 -->
       <BasicSettings />
       <!-- 操作按钮 -->
@@ -31,10 +31,10 @@
   import SettingHeader from './widget/SettingHeader.vue'
   import ThemeSettings from './widget/ThemeSettings.vue'
   import MenuLayoutSettings from './widget/MenuLayoutSettings.vue'
-  import MenuStyleSettings from './widget/MenuStyleSettings.vue'
-  import ColorSettings from './widget/ColorSettings.vue'
-  import BoxStyleSettings from './widget/BoxStyleSettings.vue'
-  import ContainerSettings from './widget/ContainerSettings.vue'
+  // import MenuStyleSettings from './widget/MenuStyleSettings.vue'
+  // import ColorSettings from './widget/ColorSettings.vue'
+  // import BoxStyleSettings from './widget/BoxStyleSettings.vue'
+  // import ContainerSettings from './widget/ContainerSettings.vue'
   import BasicSettings from './widget/BasicSettings.vue'
   import SettingActions from './widget/SettingActions.vue'
 

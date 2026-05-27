@@ -125,7 +125,7 @@
       settingStore.setFestivalDate(config.festivalDate)
       settingStore.setholidayFireworksLoaded(config.holidayFireworksLoaded)
 
-      settingStore.clearCache()
+      settingStore.clearSettings()
       location.reload()
     } catch (error) {
       console.error('重置配置失败:', error)

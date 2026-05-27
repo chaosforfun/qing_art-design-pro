@@ -107,20 +107,20 @@ export function useSettingsConfig() {
         handler: 'workTab',
         headerBarKey: null // 不依赖headerBar配置
       },
-      {
-        key: 'uniqueOpened',
-        label: t('setting.basics.list.accordion'),
-        type: 'switch' as const,
-        handler: 'uniqueOpened',
-        headerBarKey: null // 不依赖headerBar配置
-      },
-      {
-        key: 'showMenuButton',
-        label: t('setting.basics.list.collapseSidebar'),
-        type: 'switch' as const,
-        handler: 'menuButton',
-        headerBarKey: 'menuButton' as const
-      },
+      // {
+      //   key: 'uniqueOpened',
+      //   label: t('setting.basics.list.accordion'),
+      //   type: 'switch' as const,
+      //   handler: 'uniqueOpened',
+      //   headerBarKey: null // 不依赖headerBar配置
+      // },
+      // {
+      //   key: 'showMenuButton',
+      //   label: t('setting.basics.list.collapseSidebar'),
+      //   type: 'switch' as const,
+      //   handler: 'menuButton',
+      //   headerBarKey: 'menuButton' as const
+      // },
       // {
       //   key: 'showFastEnter',
       //   label: t('setting.basics.list.fastEnter'),
@@ -128,13 +128,13 @@ export function useSettingsConfig() {
       //   handler: 'fastEnter',
       //   headerBarKey: 'fastEnter' as const
       // },
-      {
-        key: 'showRefreshButton',
-        label: t('setting.basics.list.reloadPage'),
-        type: 'switch' as const,
-        handler: 'refreshButton',
-        headerBarKey: 'refreshButton' as const
-      },
+      // {
+      //   key: 'showRefreshButton',
+      //   label: t('setting.basics.list.reloadPage'),
+      //   type: 'switch' as const,
+      //   handler: 'refreshButton',
+      //   headerBarKey: 'refreshButton' as const
+      // },
       {
         key: 'showCrumbs',
         label: t('setting.basics.list.breadcrumb'),
@@ -142,74 +142,74 @@ export function useSettingsConfig() {
         handler: 'crumbs',
         mobileHide: true,
         headerBarKey: 'breadcrumb' as const
-      },
-      {
-        key: 'showLanguage',
-        label: t('setting.basics.list.language'),
-        type: 'switch' as const,
-        handler: 'language',
-        headerBarKey: 'language' as const
-      },
-      {
-        key: 'showNprogress',
-        label: t('setting.basics.list.progressBar'),
-        type: 'switch' as const,
-        handler: 'nprogress',
-        headerBarKey: null // 不依赖headerBar配置
-      },
-      {
-        key: 'colorWeak',
-        label: t('setting.basics.list.weakMode'),
-        type: 'switch' as const,
-        handler: 'colorWeak',
-        headerBarKey: null // 不依赖headerBar配置
-      },
-      {
-        key: 'watermarkVisible',
-        label: t('setting.basics.list.watermark'),
-        type: 'switch' as const,
-        handler: 'watermark',
-        headerBarKey: null // 不依赖headerBar配置
-      },
-      {
-        key: 'menuOpenWidth',
-        label: t('setting.basics.list.menuWidth'),
-        type: 'input-number' as const,
-        handler: 'menuOpenWidth',
-        min: 180,
-        max: 320,
-        step: 10,
-        style: { width: '120px' },
-        controlsPosition: 'right' as const,
-        headerBarKey: null // 不依赖headerBar配置
-      },
-      {
-        key: 'tabStyle',
-        label: t('setting.basics.list.tabStyle'),
-        type: 'select' as const,
-        handler: 'tabStyle',
-        options: tabStyleOptions.value,
-        style: { width: '120px' },
-        headerBarKey: null // 不依赖headerBar配置
-      },
-      {
-        key: 'pageTransition',
-        label: t('setting.basics.list.pageTransition'),
-        type: 'select' as const,
-        handler: 'pageTransition',
-        options: pageTransitionOptions.value,
-        style: { width: '120px' },
-        headerBarKey: null // 不依赖headerBar配置
-      },
-      {
-        key: 'customRadius',
-        label: t('setting.basics.list.borderRadius'),
-        type: 'select' as const,
-        handler: 'customRadius',
-        options: customRadiusOptions,
-        style: { width: '120px' },
-        headerBarKey: null // 不依赖headerBar配置
       }
+      // {
+      //   key: 'showLanguage',
+      //   label: t('setting.basics.list.language'),
+      //   type: 'switch' as const,
+      //   handler: 'language',
+      //   headerBarKey: 'language' as const
+      // },
+      // {
+      //   key: 'showNprogress',
+      //   label: t('setting.basics.list.progressBar'),
+      //   type: 'switch' as const,
+      //   handler: 'nprogress',
+      //   headerBarKey: null // 不依赖headerBar配置
+      // },
+      // {
+      //   key: 'colorWeak',
+      //   label: t('setting.basics.list.weakMode'),
+      //   type: 'switch' as const,
+      //   handler: 'colorWeak',
+      //   headerBarKey: null // 不依赖headerBar配置
+      // },
+      // {
+      //   key: 'watermarkVisible',
+      //   label: t('setting.basics.list.watermark'),
+      //   type: 'switch' as const,
+      //   handler: 'watermark',
+      //   headerBarKey: null // 不依赖headerBar配置
+      // },
+      // {
+      //   key: 'menuOpenWidth',
+      //   label: t('setting.basics.list.menuWidth'),
+      //   type: 'input-number' as const,
+      //   handler: 'menuOpenWidth',
+      //   min: 180,
+      //   max: 320,
+      //   step: 10,
+      //   style: { width: '120px' },
+      //   controlsPosition: 'right' as const,
+      //   headerBarKey: null // 不依赖headerBar配置
+      // },
+      // {
+      //   key: 'tabStyle',
+      //   label: t('setting.basics.list.tabStyle'),
+      //   type: 'select' as const,
+      //   handler: 'tabStyle',
+      //   options: tabStyleOptions.value,
+      //   style: { width: '120px' },
+      //   headerBarKey: null // 不依赖headerBar配置
+      // },
+      // {
+      //   key: 'pageTransition',
+      //   label: t('setting.basics.list.pageTransition'),
+      //   type: 'select' as const,
+      //   handler: 'pageTransition',
+      //   options: pageTransitionOptions.value,
+      //   style: { width: '120px' },
+      //   headerBarKey: null // 不依赖headerBar配置
+      // },
+      // {
+      //   key: 'customRadius',
+      //   label: t('setting.basics.list.borderRadius'),
+      //   type: 'select' as const,
+      //   handler: 'customRadius',
+      //   options: customRadiusOptions,
+      //   style: { width: '120px' },
+      //   headerBarKey: null // 不依赖headerBar配置
+      // }
     ]
 
     // 根据 headerBarConfig 过滤设置项
