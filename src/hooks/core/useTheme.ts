@@ -34,7 +34,7 @@
 import { useSettingStore } from '@/store/modules/setting'
 import { SystemThemeEnum } from '@/enums/appEnum'
 import AppConfig from '@/config'
-import { SystemThemeTypes } from '@/types/store'
+
 import { getDarkColor, getLightColor, setElementThemeColor } from '@/utils/ui'
 import { usePreferredDark } from '@vueuse/core'
 import { watch } from 'vue'
@@ -70,10 +70,10 @@ export function useTheme() {
       themeMode = theme
     }
 
-    const currentTheme = AppConfig.systemThemeStyles[theme as keyof SystemThemeTypes]
+    const currentTheme = AppConfig.settingThemeList.filter((t) => t.theme == theme)[0]
 
     if (currentTheme) {
-      el.setAttribute('class', currentTheme.className)
+      el.setAttribute('class', currentTheme.className || '')
     }
 
     // 设置按钮颜色加深或变浅
@@ -143,9 +143,10 @@ export function initializeTheme() {
     }
 
     // 设置主题 class
-    const currentTheme = AppConfig.systemThemeStyles[actualTheme as keyof SystemThemeTypes]
+    const currentTheme = AppConfig.settingThemeList.filter((t) => t.theme == actualTheme)[0]
+
     if (currentTheme) {
-      el.setAttribute('class', currentTheme.className)
+      el.setAttribute('class', currentTheme.className || '')
     }
 
     // 设置主题颜色

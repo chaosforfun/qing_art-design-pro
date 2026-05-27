@@ -25,7 +25,7 @@
  */
 
 import { MenuTypeEnum, SystemThemeEnum } from '@/enums/appEnum'
-import { MenuThemeType, SystemThemeTypes } from '@/types/store'
+import { MenuThemeType } from '@/types/store'
 
 // 主题设置
 export interface ThemeSetting {
@@ -41,6 +41,8 @@ export interface ThemeSetting {
   rightLineColor: string
   /** 主题图片 */
   img: string
+  /** 系统主题类名 */
+  className?: string
 }
 
 // 菜单布局
@@ -128,8 +130,6 @@ export interface FastEnterConfig {
 export interface SystemConfig {
   // 系统基础信息
   systemInfo: SystemBasicConfig
-  // 系统主题样式
-  systemThemeStyles: SystemThemeTypes
   // 设置主题列表
   settingThemeList: ThemeSetting[]
   // 菜单布局列表

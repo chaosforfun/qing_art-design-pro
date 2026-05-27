@@ -9,11 +9,9 @@
     <div
       v-if="isDualMenu"
       class="dual-menu-left"
-      :style="{ width: dualMenuShowText ? '80px' : '64px', background: getMenuTheme.background }"
+      :style="{ width: dualMenuShowText ? '98px' : '64px', background: getMenuTheme.background }"
     >
-      <ArtLogo class="logo" @click="navigateToHome" />
-
-      <ElScrollbar style="height: calc(100% - 135px)">
+      <ElScrollbar class="menu-scroll" style="flex: 1">
         <ul>
           <li v-for="menu in firstLevelMenus" :key="menu.path" @click="handleMenuJump(menu, true)">
             <ElTooltip
@@ -32,7 +30,7 @@
                     : menu.path === firstLevelMenuPath
                 }"
                 :style="{
-                  height: dualMenuShowText ? '60px' : '46px'
+                  height: dualMenuShowText ? '68px' : '46px'
                 }"
               >
                 <ArtSvgIcon
@@ -57,11 +55,7 @@
         </ul>
       </ElScrollbar>
 
-      <ArtIconButton
-        class="switch-btn size-10"
-        icon="ri:arrow-left-right-fill"
-        @click="toggleDualMenuMode"
-      />
+      <LeftBottomTool :showText="dualMenuShowText" @toggle="toggleDualMenuMode" />
     </div>
 
     <!-- 左侧菜单 || 双列菜单（右侧） -->
@@ -113,14 +107,6 @@
         </ElMenu>
       </ElScrollbar>
 
-      <!-- 双列菜单右侧折叠按钮 -->
-      <div class="dual-menu-collapse-btn" v-if="isDualMenu" @click="toggleMenuVisibility">
-        <ArtSvgIcon
-          class="text-g-500/70"
-          :icon="menuOpen ? 'ri:arrow-left-wide-fill' : 'ri:arrow-right-wide-fill'"
-        />
-      </div>
-
       <div
         class="menu-model"
         @click="toggleMenuVisibility"
@@ -141,6 +127,7 @@
   import { isIframe } from '@/utils/navigation'
   import { handleMenuJump } from '@/utils/navigation'
   import SidebarSubmenu from './widget/SidebarSubmenu.vue'
+  import LeftBottomTool from './widget/LeftBottomTool.vue'
   import { useCommon } from '@/hooks/core/useCommon'
   import { useWindowSize, useTimeoutFn } from '@vueuse/core'
 

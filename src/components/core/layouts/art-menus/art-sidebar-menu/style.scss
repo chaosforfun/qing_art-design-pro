@@ -21,18 +21,12 @@
   }
 
   .dual-menu-left {
-    position: relative;
+    display: flex;
+    flex-direction: column;
     width: 80px;
     height: 100%;
     border-right: 1px solid var(--art-card-border) !important;
     transition: width 0.25s;
-
-    .logo {
-      margin: auto;
-      margin-top: 12px;
-      margin-bottom: 3px;
-      cursor: pointer;
-    }
 
     ul {
       li {
@@ -64,23 +58,10 @@
           }
 
           &.is-active {
-            background: var(--el-color-primary-light-9);
-
-            .art-svg-icon,
-            span {
-              color: var(--theme-color) !important;
-            }
+            background: var(--menu-active-bg);
           }
         }
       }
-    }
-
-    .switch-btn {
-      position: absolute;
-      right: 0;
-      bottom: 15px;
-      left: 0;
-      margin: auto;
     }
   }
 

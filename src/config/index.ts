@@ -16,7 +16,6 @@
  * ## 配置项说明
  *
  * - systemInfo: 系统基础信息（名称等）
- * - systemThemeStyles: 系统主题样式映射
  * - settingThemeList: 可选的系统主题列表
  * - menuLayoutList: 可选的菜单布局列表
  * - themeList: 菜单主题样式列表
@@ -40,20 +39,25 @@ const appConfig: SystemConfig = {
   systemInfo: {
     name: 'Art Design Pro' // 系统名称
   },
-  // 系统主题
-  systemThemeStyles: {
-    [SystemThemeEnum.LIGHT]: { className: '' },
-    [SystemThemeEnum.DARK]: { className: SystemThemeEnum.DARK }
-  },
   // 系统主题列表
   settingThemeList: [
+    {
+      name: 'System',
+      theme: SystemThemeEnum.AUTO,
+      color: ['#fff', '#22252A'],
+      leftLineColor: '#EDEEF0',
+      rightLineColor: '#3F4257',
+      img: configImages.themeStyles.system,
+      className: ''
+    },
     {
       name: 'Light',
       theme: SystemThemeEnum.LIGHT,
       color: ['#fff', '#fff'],
       leftLineColor: '#EDEEF0',
       rightLineColor: '#EDEEF0',
-      img: configImages.themeStyles.light
+      img: configImages.themeStyles.light,
+      className: 'light'
     },
     {
       name: 'Dark',
@@ -61,15 +65,8 @@ const appConfig: SystemConfig = {
       color: ['#22252A'],
       leftLineColor: '#3F4257',
       rightLineColor: '#3F4257',
-      img: configImages.themeStyles.dark
-    },
-    {
-      name: 'System',
-      theme: SystemThemeEnum.AUTO,
-      color: ['#fff', '#22252A'],
-      leftLineColor: '#EDEEF0',
-      rightLineColor: '#3F4257',
-      img: configImages.themeStyles.system
+      img: configImages.themeStyles.dark,
+      className: SystemThemeEnum.DARK
     }
   ],
   // 菜单布局列表

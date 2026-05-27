@@ -28,7 +28,7 @@
 
         <!-- 菜单按钮 -->
         <ArtIconButton
-          v-if="isLeftMenu && shouldShowMenuButton"
+          v-if="(isLeftMenu || isDualMenu) && shouldShowMenuButton"
           icon="ri:menu-2-fill"
           class="ml-3 max-sm:ml-[7px]"
           @click="visibleMenu"
