@@ -9,9 +9,7 @@
             :style="{ color: theme.secondLevelIconColor }"
           />
         </div>
-        <span class="menu-name" :style="{ color: theme.secondLevelTextColor }">
-          {{ formatMenuTitle(item.meta.title) }}
-        </span>
+        <span class="menu-name">{{ formatMenuTitle(item.meta.title) }}</span>
         <div v-if="item.meta.showBadge" class="art-badge" style="right: 10px" />
       </template>
 
@@ -44,9 +42,7 @@
       />
 
       <template #title>
-        <span class="menu-name" :style="{ color: theme.secondLevelTextColor }">
-          {{ formatMenuTitle(item.meta.title) }}
-        </span>
+        <span class="menu-name">{{ formatMenuTitle(item.meta.title) }}</span>
         <div v-if="item.meta.showBadge" class="art-badge" />
         <div v-if="item.meta.showTextBadge && (level > 0 || menuOpen)" class="art-text-badge">
           {{ item.meta.showTextBadge }}
