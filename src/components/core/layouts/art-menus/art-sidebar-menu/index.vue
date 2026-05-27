@@ -11,6 +11,8 @@
       class="dual-menu-left"
       :style="{ width: dualMenuShowText ? '98px' : '64px', background: getMenuTheme.background }"
     >
+      <ArtLogo class="logo" @click="navigateToHome" />
+
       <ElScrollbar class="menu-scroll" style="flex: 1">
         <ul>
           <li v-for="menu in firstLevelMenus" :key="menu.path" @click="handleMenuJump(menu, true)">

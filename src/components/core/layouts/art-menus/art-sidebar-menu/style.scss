@@ -28,6 +28,13 @@
     border-right: 1px solid var(--art-card-border) !important;
     transition: width 0.25s;
 
+    .logo {
+      margin: auto;
+      margin-top: 12px;
+      margin-bottom: 3px;
+      cursor: pointer;
+    }
+
     ul {
       li {
         > div {
