@@ -1,6 +1,6 @@
 <!-- 面包屑导航 -->
 <template>
-  <nav class="ml-2.5 max-lg:!hidden" aria-label="breadcrumb">
+  <nav class="ml-4.5 max-lg:!hidden" aria-label="breadcrumb">
     <ul class="flex-c h-full">
       <li
         v-for="(item, index) in breadcrumbItems"
@@ -10,13 +10,13 @@
         <div
           :class="
             isClickable(item, index)
-              ? 'c-p py-1 rounded tad-200 hover:bg-active-color hover:[&_span]:text-g-600'
-              : ''
+              ? ' text-g-600 c-p py-1 rounded tad-200 hover:bg-active-color hover:[&_span]:text-g-600'
+              : 'text-g-500'
           "
           @click="handleBreadcrumbClick(item, index)"
         >
           <span
-            class="block max-w-46 overflow-hidden text-ellipsis whitespace-nowrap px-1.5 text-sm text-g-600 dark:text-g-800"
+            class="block max-w-46 overflow-hidden text-ellipsis whitespace-nowrap px-1.5 text-lg dark:text-g-800"
             >{{ formatMenuTitle(item.meta?.title as string) }}</span
           >
         </div>

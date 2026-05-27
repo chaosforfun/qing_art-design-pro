@@ -89,9 +89,6 @@ export function useSettingsConfig() {
 
   // 从配置文件获取的选项
   const configOptions = {
-    // 主题色彩选项
-    mainColors: AppConfig.systemMainColor,
-
     // 主题风格选项
     themeList: AppConfig.settingThemeList,
 
@@ -124,13 +121,13 @@ export function useSettingsConfig() {
         handler: 'menuButton',
         headerBarKey: 'menuButton' as const
       },
-      {
-        key: 'showFastEnter',
-        label: t('setting.basics.list.fastEnter'),
-        type: 'switch' as const,
-        handler: 'fastEnter',
-        headerBarKey: 'fastEnter' as const
-      },
+      // {
+      //   key: 'showFastEnter',
+      //   label: t('setting.basics.list.fastEnter'),
+      //   type: 'switch' as const,
+      //   handler: 'fastEnter',
+      //   headerBarKey: 'fastEnter' as const
+      // },
       {
         key: 'showRefreshButton',
         label: t('setting.basics.list.reloadPage'),

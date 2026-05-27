@@ -46,7 +46,7 @@ export const SETTING_DEFAULT_CONFIG = {
   /** 是否显示菜单按钮 */
   showMenuButton: true,
   /** 是否显示快速入口 */
-  showFastEnter: true,
+  showFastEnter: false,
   /** 是否显示刷新按钮 */
   showRefreshButton: true,
   /** 是否显示面包屑 */
@@ -78,7 +78,7 @@ export const SETTING_DEFAULT_CONFIG = {
   /** 页面过渡效果 */
   pageTransition: 'slide-left',
   /** 标签页样式 */
-  tabStyle: 'tab-default',
+  tabStyle: 'tab-card',
   /** 自定义圆角 */
   customRadius: '0.75',
   /** 容器宽度 */
