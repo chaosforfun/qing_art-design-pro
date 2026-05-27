@@ -124,6 +124,7 @@ export default ({ mode }: { mode: string }) => {
       ]
     },
     css: {
+      devSourcemap: true,
       preprocessorOptions: {
         // sass variable and mixin
         scss: {

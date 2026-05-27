@@ -41,14 +41,20 @@ export type SystemThemeTypes = {
 export interface MenuThemeType {
   /** 主题类型 */
   theme: MenuThemeEnum
-  /** 背景颜色 */
+  /** 背景颜色（一级菜单） */
   background: string
+  /** 二级菜单背景颜色 */
+  subBackground?: string
   /** 系统名称颜色 */
   systemNameColor: string
-  /** 文本颜色 */
-  textColor: string
-  /** 图标颜色 */
-  iconColor: string
+  /** 一级导航图标颜色 */
+  firstLevelIconColor: string
+  /** 一级导航文字颜色 */
+  firstLevelTextColor: string
+  /** 二级导航图标颜色 */
+  secondLevelIconColor: string
+  /** 二级导航文字颜色 */
+  secondLevelTextColor: string
   /** 背景图片 */
   img?: string
 }

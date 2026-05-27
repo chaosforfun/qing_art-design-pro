@@ -5,11 +5,11 @@
         <div class="menu-icon flex-cc">
           <ArtSvgIcon
             :icon="item.meta.icon"
-            :color="theme?.iconColor"
-            :style="{ color: theme.iconColor }"
+            :color="theme?.secondLevelIconColor"
+            :style="{ color: theme.secondLevelIconColor }"
           />
         </div>
-        <span class="menu-name">
+        <span class="menu-name" :style="{ color: theme.secondLevelTextColor }">
           {{ formatMenuTitle(item.meta.title) }}
         </span>
         <div v-if="item.meta.showBadge" class="art-badge" style="right: 10px" />
@@ -33,8 +33,8 @@
       <div class="menu-icon flex-cc">
         <ArtSvgIcon
           :icon="item.meta.icon"
-          :color="theme?.iconColor"
-          :style="{ color: theme.iconColor }"
+          :color="theme?.secondLevelIconColor"
+          :style="{ color: theme.secondLevelIconColor }"
         />
       </div>
       <div
@@ -44,7 +44,7 @@
       />
 
       <template #title>
-        <span class="menu-name">
+        <span class="menu-name" :style="{ color: theme.secondLevelTextColor }">
           {{ formatMenuTitle(item.meta.title) }}
         </span>
         <div v-if="item.meta.showBadge" class="art-badge" />
@@ -64,7 +64,10 @@
   import { useSettingStore } from '@/store/modules/setting'
 
   interface MenuTheme {
-    iconColor?: string
+    firstLevelIconColor?: string
+    firstLevelTextColor?: string
+    secondLevelIconColor?: string
+    secondLevelTextColor?: string
   }
 
   interface Props {

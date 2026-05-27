@@ -83,26 +83,33 @@ const appConfig: SystemConfig = {
   themeList: [
     {
       theme: MenuThemeEnum.DESIGN,
-      background: '#FFFFFF',
+      background: '#377DFF',
+      subBackground: '#FFFFFF',
       systemNameColor: 'var(--art-gray-800)',
-      iconColor: '#6B6B6B',
-      textColor: '#29343D',
+      firstLevelIconColor: '#FFFFFF',
+      firstLevelTextColor: '#FFFFFF',
+      secondLevelIconColor: '#333333',
+      secondLevelTextColor: '#333333',
       img: configImages.menuStyles.design
     },
     {
       theme: MenuThemeEnum.DARK,
       background: '#191A23',
       systemNameColor: '#D9DADB',
-      iconColor: '#BABBBD',
-      textColor: '#BABBBD',
+      firstLevelIconColor: '#FFFFFF',
+      firstLevelTextColor: '#FFFFFF',
+      secondLevelIconColor: '#333333',
+      secondLevelTextColor: '#333333',
       img: configImages.menuStyles.dark
     },
     {
       theme: MenuThemeEnum.LIGHT,
       background: '#ffffff',
       systemNameColor: 'var(--art-gray-800)',
-      iconColor: '#6B6B6B',
-      textColor: '#29343D',
+      firstLevelIconColor: '#FFFFFF',
+      firstLevelTextColor: '#FFFFFF',
+      secondLevelIconColor: '#333333',
+      secondLevelTextColor: '#333333',
       img: configImages.menuStyles.light
     }
   ],
@@ -112,20 +119,14 @@ const appConfig: SystemConfig = {
       theme: MenuThemeEnum.DARK,
       background: 'var(--default-box-color)',
       systemNameColor: '#DDDDDD',
-      iconColor: '#BABBBD',
-      textColor: 'rgba(#FFFFFF, 0.7)'
+      firstLevelIconColor: '#FFFFFF',
+      firstLevelTextColor: '#FFFFFF',
+      secondLevelIconColor: '#333333',
+      secondLevelTextColor: '#333333'
     }
   ],
   // 系统主色
-  systemMainColor: [
-    '#5D87FF',
-    '#B48DF3',
-    '#1D84FF',
-    '#60C041',
-    '#38C0FC',
-    '#F9901F',
-    '#FF80C8'
-  ] as const,
+  systemMainColor: ['#377DFF'] as const,
   // 快速入口配置
   fastEnter: fastEnterConfig,
   // 顶部栏功能配置

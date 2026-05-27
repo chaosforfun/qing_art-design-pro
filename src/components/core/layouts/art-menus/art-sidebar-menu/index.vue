@@ -36,13 +36,18 @@
                 }"
               >
                 <ArtSvgIcon
-                  class="menu-icon text-g-700 dark:text-g-800"
+                  class="menu-icon"
                   :icon="menu.meta.icon"
                   :style="{
-                    marginBottom: dualMenuShowText ? '5px' : '0'
+                    marginBottom: dualMenuShowText ? '5px' : '0',
+                    color: getMenuTheme.firstLevelIconColor
                   }"
                 />
-                <span v-if="dualMenuShowText" class="text-md text-g-700">
+                <span
+                  v-if="dualMenuShowText"
+                  class="text-md"
+                  :style="{ color: getMenuTheme.firstLevelTextColor }"
+                >
                   {{ $t(menu.meta.title) }}
                 </span>
                 <div v-if="menu.meta.showBadge" class="art-badge art-badge-dual" />
@@ -64,14 +69,14 @@
       v-show="menuList.length > 0"
       class="menu-left"
       :class="`menu-left-${getMenuTheme.theme} menu-left-${!menuOpen ? 'close' : 'open'}`"
-      :style="{ background: getMenuTheme.background }"
+      :style="{ background: getMenuTheme.subBackground || getMenuTheme.background }"
     >
       <!-- Logo、系统名称 -->
       <div
         class="header"
         @click="navigateToHome"
         :style="{
-          background: getMenuTheme.background
+          background: getMenuTheme.subBackground || getMenuTheme.background
         }"
       >
         <ArtLogo v-if="!isDualMenu" class="logo" />
@@ -91,9 +96,9 @@
           :class="'el-menu-' + getMenuTheme.theme"
           :collapse="!menuOpen"
           :default-active="routerPath"
-          :text-color="getMenuTheme.textColor"
+          :text-color="getMenuTheme.secondLevelTextColor"
           :unique-opened="uniqueOpened"
-          :background-color="getMenuTheme.background"
+          :background-color="getMenuTheme.subBackground || getMenuTheme.background"
           :default-openeds="defaultOpenedMenus"
           :popper-class="`menu-left-popper menu-left-${getMenuTheme.theme}-popper`"
           :show-timeout="50"
