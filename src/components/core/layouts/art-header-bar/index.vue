@@ -12,7 +12,7 @@
         tabStyle === 'tab-card' || tabStyle === 'tab-google'
           ? 'border-b border-[var(--art-card-border)]'
           : '',
-        isTopMenu ? 'topMenu' : ''
+        isTopMenu || isTopLeftMenu ? 'topMenu' : ''
       ]"
     >
       <div class="flex-c flex-1 min-w-0 leading-14" style="display: flex">
