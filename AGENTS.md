@@ -1,8 +1,26 @@
 ## 代码规范
 
-- 注意项目中的 eslint 规范， 遵循 eslint 规范， 避免使用 eslint 规范之外的代码。
-- 注意项目中prettier 规范， 遵循 prettier 规范， 避免使用 prettier 规范之外的代码。
-- 修改后验证代码是否符合规范。
+### ESLint 规范
+
+- 必须遵循项目中的 ESLint 规范，避免使用 ESLint 规范之外的代码
+- 禁止定义未使用的变量和导入（`@typescript-eslint/no-unused-vars`）
+- 在 Vue 模板中禁止使用 `this` 关键字
+- 使用 IDE（如 VS Code）的 ESLint 插件实时检查代码问题
+- 修改后运行 `npm run lint` 验证代码是否符合规范
+
+### Prettier 规范
+
+- 遵循项目中的 Prettier 规范，保持代码格式一致
+- 使用 IDE 的 Prettier 插件自动格式化代码
+- 修改后运行 `npm run format` 格式化代码
+
+### 提交前检查
+
+1. ✅ 运行 `npm run lint` 确保代码风格正确
+2. ✅ 运行 `npm run typecheck` 确保 TypeScript 类型正确
+3. ✅ 检查是否有未使用的导入或变量
+4. ✅ 确保提交消息符合 Conventional Commits 规范
+5. ✅ 测试功能是否正常工作
 
 ## 主题
 
