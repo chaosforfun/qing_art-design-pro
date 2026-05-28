@@ -87,7 +87,7 @@ export function useAutoLayoutHeight(
   headerIds: string[] = ['app-header', 'app-content-header'],
   options: LayoutHeightOptions = {}
 ) {
-  const { extraSpacing = 15, updateCssVar = true, cssVarName = '--art-full-height' } = options
+  const { extraSpacing = 46, updateCssVar = true, cssVarName = '--art-full-height' } = options
 
   // 创建元素引用
   const headerRef = ref<HTMLElement>()

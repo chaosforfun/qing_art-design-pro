@@ -9,8 +9,11 @@
       <div id="app-header">
         <ArtHeaderBar />
       </div>
-      <div id="app-content">
+      <div id="app-content" class="h-0">
         <ArtPageContent />
+      </div>
+      <div class="bg-white text-center text-[#999999] leading-9">
+        {{ year }}@技术支持：石家庄轻简科技有限公司
       </div>
     </main>
 
@@ -22,6 +25,7 @@
 
 <script setup lang="ts">
   defineOptions({ name: 'AppLayout' })
+  let year = computed(() => new Date().getFullYear())
 </script>
 
 <style lang="scss" scoped>
