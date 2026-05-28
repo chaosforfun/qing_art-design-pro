@@ -118,7 +118,6 @@
       )
       settingStore.setPageTransition(config.pageTransition)
       settingStore.setTabStyle(config.tabStyle)
-      settingStore.setCustomRadius(config.customRadius)
       settingStore.setContainerWidth(config.containerWidth)
 
       // 节日相关

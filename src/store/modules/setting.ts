@@ -152,8 +152,6 @@ export const useSettingStore = defineStore('settingStore', () => {
   )
   /** 标签页样式 */
   const tabStyle = ref(getSettingValue('tabStyle', SETTING_DEFAULT_CONFIG.tabStyle))
-  /** 自定义圆角 */
-  const customRadius = ref(getSettingValue('customRadius', SETTING_DEFAULT_CONFIG.customRadius))
   /** 容器宽度 */
   const containerWidth = ref(
     getSettingValue('containerWidth', SETTING_DEFAULT_CONFIG.containerWidth)
@@ -188,13 +186,6 @@ export const useSettingStore = defineStore('settingStore', () => {
    */
   const getMenuOpenWidth = computed((): string => {
     return menuOpenWidth.value + 'px' || SETTING_DEFAULT_CONFIG.menuOpenWidth + 'px'
-  })
-
-  /**
-   * 获取自定义圆角
-   */
-  const getCustomRadius = computed((): string => {
-    return customRadius.value + 'rem' || SETTING_DEFAULT_CONFIG.customRadius + 'rem'
   })
 
   /**
@@ -389,15 +380,6 @@ export const useSettingStore = defineStore('settingStore', () => {
   }
 
   /**
-   * 设置自定义圆角
-   * @param radius 圆角值
-   */
-  const setCustomRadius = (radius: string) => {
-    customRadius.value = radius
-    document.documentElement.style.setProperty('--custom-radius', `${radius}rem`)
-  }
-
-  /**
    * 设置节日烟花加载状态
    * @param isLoad 是否已加载
    */
@@ -496,7 +478,6 @@ export const useSettingStore = defineStore('settingStore', () => {
     menuOpen,
     refresh,
     watermarkVisible,
-    customRadius,
     holidayFireworksLoaded,
     showFestivalText,
     festivalDate,
@@ -505,7 +486,6 @@ export const useSettingStore = defineStore('settingStore', () => {
     getMenuTheme,
     isDark,
     getMenuOpenWidth,
-    getCustomRadius,
     isShowFireworks,
     switchMenuLayouts,
     setMenuOpenWidth,
@@ -531,7 +511,6 @@ export const useSettingStore = defineStore('settingStore', () => {
     setMenuOpen,
     reload,
     setWatermarkVisible,
-    setCustomRadius,
     setholidayFireworksLoaded,
     setShowFestivalText,
     setFestivalDate,

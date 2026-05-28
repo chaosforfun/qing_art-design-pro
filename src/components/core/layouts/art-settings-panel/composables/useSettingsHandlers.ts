@@ -108,11 +108,6 @@ export function useSettingsHandlers() {
     // 页面切换动画
     pageTransition: createValueHandler<string>((transition: string) =>
       settingStore.setPageTransition(transition)
-    ),
-
-    // 圆角大小
-    customRadius: createValueHandler<string>((radius: string) =>
-      settingStore.setCustomRadius(radius)
     )
   }
 

@@ -37,8 +37,7 @@
     watermarkVisible,
     menuOpenWidth,
     tabStyle,
-    pageTransition,
-    customRadius
+    pageTransition
   } = storeToRefs(settingStore)
 
   // 创建设置值映射
@@ -55,8 +54,7 @@
     watermarkVisible,
     menuOpenWidth,
     tabStyle,
-    pageTransition,
-    customRadius
+    pageTransition
   }
 
   // 获取设置值的方法

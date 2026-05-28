@@ -11,10 +11,21 @@
   --el-color-warning: #ffaf20; // 警告颜色
   --el-color-success: #00d89f; // 成功颜色
   --el-color-danger: #6e7c8c; // 危险颜色
+  --table-head-bg: #f5f7fa; // 表格表头背景颜色
 
   // 布局
+  --custom-radius: 6px; // 自定义圆角
   .el-card {
     --el-card-padding: 20px 26px; // 卡片内边距
+    --el-card-border-radius: var(--custom-radius);
+  }
+  // 表格表头单元格内边距
+  .el-table--default th.el-table__cell {
+    padding: 15px 0;
+  }
+  // 表格单元格内边距
+  .el-table--default .el-table__cell {
+    padding: 20px 0;
   }
 }
 

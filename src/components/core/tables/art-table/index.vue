@@ -4,7 +4,7 @@
 <!-- 获取 ref：默认暴露了 elTableRef 外部通过 ref.value.elTableRef 可以调用 el-table 方法 -->
 <template>
   <div class="art-table" :class="{ 'is-empty': isEmpty }" :style="containerHeight">
-    <ElTable ref="elTableRef" v-loading="!!loading" v-bind="mergedTableProps">
+    <ElTable ref="elTableRef" v-loading="!!loading" v-bind="mergedTableProps" class="mt-5">
       <template v-for="col in columns" :key="col.prop || col.type">
         <!-- 渲染全局序号列 -->
         <ElTableColumn v-if="col.type === 'globalIndex'" v-bind="{ ...col }">
@@ -242,9 +242,7 @@
 
   // 表头背景颜色样式
   const headerCellStyle = computed(() => ({
-    background: isHeaderBackground.value
-      ? 'var(--el-fill-color-lighter)'
-      : 'var(--default-box-color)',
+    background: isHeaderBackground.value ? 'var(--table-head-bg)' : 'var(--default-box-color)',
     ...(props.headerCellStyle || {}) // 合并用户传入的样式
   }))
 

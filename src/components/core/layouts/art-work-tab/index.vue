@@ -2,13 +2,16 @@
 <template>
   <div
     v-if="showWorkTab"
-    class="box-border flex-b w-full px-4 select-none max-sm:px-[15px]"
+    class="box-border flex-b w-full px-4 select-none max-sm:px-[15px] h-10"
     :class="[
-      tabStyle === 'tab-card' ? 'py-1 border-b border-[var(--art-card-border)]' : '',
+      tabStyle === 'tab-card' ? 'border-b border-[var(--art-card-border)]' : '',
       tabStyle === 'tab-google' ? 'pt-1 pb-0 border-b border-[var(--art-card-border)]' : ''
     ]"
   >
-    <div class="w-full overflow-hidden" ref="scrollRef">
+    <div
+      class="w-full flex items-end overflow-hidden border-r-1 border-[var(--art-card-border)]"
+      ref="scrollRef"
+    >
       <ul
         class="float-left whitespace-nowrap !bg-transparent flex"
         :class="[tabStyle === 'tab-google' ? 'pl-1' : '']"
@@ -64,7 +67,7 @@
       </ul>
     </div>
 
-    <div class="flex">
+    <div class="flex-cc ml-2">
       <div
         class="flex-cc relative top-0 size-8 leading-8 text-center c-p tad-200 hover:!bg-hover-color"
         :style="{
@@ -84,15 +87,16 @@
       :border-radius="10"
       @select="handleSelect"
     />
-
-    <div
-      class="flex-cc relative top-0 size-8 leading-8 text-center c-p tad-200 hover:!bg-hover-color"
-      @click="toggleFullScreen"
-    >
-      <ArtSvgIcon
-        :icon="isFullScreen ? 'ri:fullscreen-exit-line' : 'ri:fullscreen-line'"
-        class="text-lg text-g-700"
-      />
+    <div class="flex-cc">
+      <div
+        class="flex-cc relative top-0 size-8 leading-8 text-center c-p tad-200 hover:!bg-hover-color"
+        @click="toggleFullScreen"
+      >
+        <ArtSvgIcon
+          :icon="isFullScreen ? 'ri:fullscreen-exit-line' : 'ri:fullscreen-line'"
+          class="text-lg text-g-700"
+        />
+      </div>
     </div>
   </div>
 </template>

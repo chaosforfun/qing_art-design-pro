@@ -58,7 +58,7 @@ export const SETTING_DEFAULT_CONFIG = {
   /** 是否显示进度条 */
   showNprogress: true,
   /** 是否显示设置引导 */
-  showSettingGuide: true,
+  showSettingGuide: false,
   /** 是否显示节日文本 */
   showFestivalText: false,
   /** 是否显示水印 */
@@ -79,8 +79,6 @@ export const SETTING_DEFAULT_CONFIG = {
   pageTransition: 'slide-left',
   /** 标签页样式 */
   tabStyle: 'tab-card',
-  /** 自定义圆角 */
-  customRadius: '0.75',
   /** 容器宽度 */
   containerWidth: ContainerWidthEnum.FULL,
   /** 节日日期 */
