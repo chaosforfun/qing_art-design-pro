@@ -67,7 +67,6 @@ $popup-menu-radius: 0px;
       @include popup-menu-item;
 
       &.is-active {
-        color: $active-color !important;
         background-color: var(--second-level-active-bg) !important;
       }
     }

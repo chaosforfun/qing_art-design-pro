@@ -7,11 +7,12 @@
     ]"
   >
     <div
-      class="relative box-border flex-b h-14 leading-14 select-none"
+      class="relative box-border flex-b h-13.5 leading-14 select-none"
       :class="[
         tabStyle === 'tab-card' || tabStyle === 'tab-google'
           ? 'border-b border-[var(--art-card-border)]'
-          : ''
+          : '',
+        isTopMenu ? 'topMenu' : ''
       ]"
     >
       <div class="flex-c flex-1 min-w-0 leading-14" style="display: flex">
@@ -344,6 +345,15 @@
 </script>
 
 <style lang="scss" scoped>
+  .topMenu {
+    color: var(--menu-text-color);
+    background-color: var(--main-bg-color);
+
+    --el-menu-text-color: var(--menu-text-color);
+    --el-menu-active-color: var(--menu-text-color);
+    --el-menu-hover-text-color: var(--menu-text-color);
+  }
+
   /* Custom animations */
   @keyframes rotate180 {
     0% {
