@@ -38,7 +38,7 @@ export const SETTING_DEFAULT_CONFIG = {
   /** 系统主题类型 */
   systemThemeType: SystemThemeEnum.AUTO,
   /** 系统主题模式 */
-  systemThemeMode: SystemThemeEnum.AUTO,
+  systemThemeMode: SystemThemeEnum.DESIGN,
   /** 菜单风格 */
   menuThemeType: MenuThemeEnum.DESIGN,
   /** 系统主题颜色 */

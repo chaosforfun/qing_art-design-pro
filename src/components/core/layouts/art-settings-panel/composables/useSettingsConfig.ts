@@ -84,7 +84,10 @@ export function useSettingsConfig() {
     themeList: AppConfig.settingThemeList,
 
     // 菜单布局选项
-    menuLayoutList: AppConfig.menuLayoutList
+    menuLayoutList: AppConfig.menuLayoutList,
+
+    // 系统主色列表
+    mainColors: AppConfig.systemMainColor
   }
 
   // 基础设置项配置

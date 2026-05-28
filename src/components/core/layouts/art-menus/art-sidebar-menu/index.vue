@@ -65,14 +65,14 @@
       v-show="menuList.length > 0"
       class="menu-left"
       :class="`menu-left-${getMenuTheme.theme} menu-left-${!menuOpen ? 'close' : 'open'}`"
-      :style="{ background: getMenuTheme.subBackground || getMenuTheme.background }"
+      :style="{ background: sidebarMenuBackground }"
     >
       <!-- Logo、系统名称 -->
       <div
         class="header"
         @click="navigateToHome"
         :style="{
-          background: getMenuTheme.subBackground || getMenuTheme.background
+          background: sidebarMenuBackground
         }"
       >
         <ArtLogo v-if="!isDualMenu" class="logo" />
@@ -80,7 +80,7 @@
         <p
           :class="{ 'is-dual-menu-name': isDualMenu }"
           :style="{
-            color: getMenuTheme.systemNameColor,
+            color: secondLevelTextColor,
             opacity: !menuOpen ? 0 : 1
           }"
         >
@@ -92,15 +92,16 @@
           :class="'el-menu-' + getMenuTheme.theme"
           :collapse="!menuOpen"
           :default-active="routerPath"
-          :text-color="getMenuTheme.secondLevelTextColor"
+          :text-color="secondLevelTextColor"
           :unique-opened="uniqueOpened"
-          :background-color="getMenuTheme.subBackground || getMenuTheme.background"
+          :background-color="sidebarMenuBackground"
           :default-openeds="defaultOpenedMenus"
           :popper-class="`menu-left-popper menu-left-${getMenuTheme.theme}-popper`"
           :show-timeout="50"
           :hide-timeout="50"
         >
           <SidebarSubmenu
+            :isDualMenu="isDualMenu"
             :list="menuList"
             :isMobile="isMobileMode"
             :theme="getMenuTheme"
@@ -108,7 +109,7 @@
           />
         </ElMenu>
       </ElScrollbar>
-
+      <LeftBottomTool v-if="!menuOpen" :showText="dualMenuShowText" @toggle="toggleDualMenuMode" />
       <div
         class="menu-model"
         @click="toggleMenuVisibility"
@@ -202,12 +203,25 @@
     return currentMenu?.children ?? []
   })
 
+  // 左侧菜单背景色（根据菜单类型选择不同的背景色）
+  const sidebarMenuBackground = computed(() => {
+    return isDualMenu.value ? getMenuTheme.value.subBackground : getMenuTheme.value.background
+  })
+
+  // 二级菜单文本颜色
+  const secondLevelTextColor = computed(() => {
+    return isDualMenu.value
+      ? getMenuTheme.value.secondLevelTextColor
+      : getMenuTheme.value.firstLevelIconColor
+  })
+
   // 双列菜单收起时的滚动条样式
   const scrollbarStyle = computed(() => {
     const isCollapsed = isDualMenu.value && !menuOpen.value
     return {
       transform: isCollapsed ? 'translateY(-50px)' : 'translateY(0)',
-      height: isCollapsed ? 'calc(100% + 50px)' : 'calc(100% - 60px)',
+      height: '0px',
+      flex: 1,
       transition: 'transform 0.3s ease'
     }
   })

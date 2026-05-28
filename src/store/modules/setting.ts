@@ -432,7 +432,7 @@ export const useSettingStore = defineStore('settingStore', () => {
         boxBorderMode: boxBorderMode.value,
         pageTransition: pageTransition.value,
         tabStyle: tabStyle.value,
-        customRadius: customRadius.value,
+
         containerWidth: containerWidth.value,
         festivalDate: festivalDate.value
       }

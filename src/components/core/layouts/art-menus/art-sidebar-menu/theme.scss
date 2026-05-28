@@ -5,10 +5,10 @@ $menu-height: 56px;
 $menu-icon-size: 20px;
 $menu-font-size: 14px;
 $hover-bg-color: var(--art-gray-200);
-$popup-menu-height: 40px;
-$popup-menu-padding: 8px;
+$popup-menu-height: 56px;
+$popup-menu-padding: 0px;
 $popup-menu-margin: 5px;
-$popup-menu-radius: 6px;
+$popup-menu-radius: 0px;
 
 // 通用 hover 样式
 @mixin menu-hover($bg-color) {
@@ -68,7 +68,7 @@ $popup-menu-radius: 6px;
 
       &.is-active {
         color: $active-color !important;
-        background-color: $active-bg !important;
+        background-color: var(--second-level-active-bg) !important;
       }
     }
 
@@ -106,7 +106,6 @@ $popup-menu-radius: 6px;
   // 菜单高度
   .el-sub-menu__title,
   .el-menu-item {
-    height: $menu-height !important;
     margin-bottom: 4px;
     line-height: $menu-height !important;
 
@@ -123,24 +122,10 @@ $popup-menu-radius: 6px;
     font-size: 13px !important;
   }
 
-  // 菜单折叠
-  .el-menu--collapse {
-    .el-sub-menu.is-active {
-      .el-sub-menu__title {
-        .menu-icon {
-          .art-svg-icon {
-            // 选中菜单图标颜色
-            color: var(--theme-color) !important;
-          }
-        }
-      }
-    }
-  }
-
   // ---------------------- Design theme menu ----------------------
   .el-menu-design {
     @include menu-active(var(--theme-color), var(--second-level-active-bg));
-    @include menu-hover($hover-bg-color);
+    // @include menu-hover($hover-bg-color);
 
     .el-sub-menu__icon-arrow {
       color: var(--art-gray-600);

@@ -37,7 +37,9 @@ export enum SystemThemeEnum {
   /** 亮色主题 */
   LIGHT = 'light',
   /** 自动主题（跟随系统） */
-  AUTO = 'auto'
+  AUTO = 'auto',
+  /** 系统主题 */
+  DESIGN = 'system'
 }
 
 /**

@@ -29,8 +29,6 @@ import { MenuThemeType } from '@/types/store'
 
 // 主题设置
 export interface ThemeSetting {
-  /** 主题名称 */
-  name: string
   /** 系统主题类型 */
   theme: SystemThemeEnum
   /** 主题颜色数组 */

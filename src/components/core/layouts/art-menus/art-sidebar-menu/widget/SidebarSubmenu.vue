@@ -3,11 +3,7 @@
     <ElSubMenu v-if="hasChildren(item)" :index="item.path || item.meta.title" :level="level">
       <template #title>
         <div class="menu-icon flex-cc">
-          <ArtSvgIcon
-            :icon="item.meta.icon"
-            :color="theme?.secondLevelIconColor"
-            :style="{ color: theme.secondLevelIconColor }"
-          />
+          <ArtSvgIcon :icon="item.meta.icon" />
         </div>
         <span class="menu-name">{{ formatMenuTitle(item.meta.title) }}</span>
         <div v-if="item.meta.showBadge" class="art-badge" style="right: 10px" />
@@ -29,11 +25,7 @@
       @click="goPage(item)"
     >
       <div class="menu-icon flex-cc">
-        <ArtSvgIcon
-          :icon="item.meta.icon"
-          :color="theme?.secondLevelIconColor"
-          :style="{ color: theme.secondLevelIconColor }"
-        />
+        <ArtSvgIcon :icon="item.meta.icon" />
       </div>
       <div
         v-show="item.meta.showBadge && level === 0 && !menuOpen"
@@ -77,6 +69,8 @@
     isMobile?: boolean
     /** 菜单层级 */
     level?: number
+    /** 是否为双列菜单 */
+    isDualMenu?: boolean
   }
 
   interface Emits {
@@ -161,7 +155,6 @@
         children: item.children ? filterRoutes(item.children) : undefined
       }))
   }
-
   /**
    * 判断菜单项是否包含可见的子菜单
    * @param item 菜单项数据

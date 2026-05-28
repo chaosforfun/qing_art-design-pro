@@ -42,8 +42,7 @@ const appConfig: SystemConfig = {
   // 系统主题列表
   settingThemeList: [
     {
-      name: 'System',
-      theme: SystemThemeEnum.AUTO,
+      theme: SystemThemeEnum.DESIGN,
       color: ['#fff', '#22252A'],
       leftLineColor: '#EDEEF0',
       rightLineColor: '#3F4257',
@@ -51,7 +50,6 @@ const appConfig: SystemConfig = {
       className: ''
     },
     {
-      name: 'Light',
       theme: SystemThemeEnum.LIGHT,
       color: ['#fff', '#fff'],
       leftLineColor: '#EDEEF0',
@@ -60,7 +58,6 @@ const appConfig: SystemConfig = {
       className: 'light'
     },
     {
-      name: 'Dark',
       theme: SystemThemeEnum.DARK,
       color: ['#22252A'],
       leftLineColor: '#3F4257',
@@ -82,7 +79,7 @@ const appConfig: SystemConfig = {
       theme: MenuThemeEnum.DESIGN,
       background: '#377DFF',
       subBackground: '#FFFFFF',
-      systemNameColor: 'var(--art-gray-800)',
+      systemNameColor: '#fff',
       firstLevelIconColor: '#FFFFFF',
       firstLevelTextColor: '#FFFFFF',
       secondLevelIconColor: '#333333',
