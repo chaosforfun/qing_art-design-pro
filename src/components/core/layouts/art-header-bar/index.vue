@@ -348,6 +348,7 @@
   .topMenu {
     color: var(--menu-text-color);
     background-color: var(--main-bg-color);
+    border: none;
 
     --el-menu-text-color: var(--menu-text-color);
     --el-menu-active-color: var(--menu-text-color);

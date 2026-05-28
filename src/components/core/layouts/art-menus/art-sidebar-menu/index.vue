@@ -70,6 +70,7 @@
       <!-- Logo、系统名称 -->
       <div
         class="header"
+        :class="{ topLeftHeader: isTopLeftMenu }"
         @click="navigateToHome"
         :style="{
           background: sidebarMenuBackground
@@ -205,11 +206,17 @@
 
   // 左侧菜单背景色（根据菜单类型选择不同的背景色）
   const sidebarMenuBackground = computed(() => {
+    if (isTopLeftMenu.value) {
+      return getMenuTheme.value.subBackground
+    }
     return isDualMenu.value ? getMenuTheme.value.subBackground : getMenuTheme.value.background
   })
 
   // 二级菜单文本颜色
   const secondLevelTextColor = computed(() => {
+    if (isTopLeftMenu.value) {
+      return getMenuTheme.value.secondLevelTextColor
+    }
     return isDualMenu.value
       ? getMenuTheme.value.secondLevelTextColor
       : getMenuTheme.value.firstLevelIconColor

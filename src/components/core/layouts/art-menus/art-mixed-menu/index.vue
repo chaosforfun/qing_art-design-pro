@@ -1,6 +1,6 @@
 <!-- 混合菜单 -->
 <template>
-  <div class="relative box-border flex-c w-full overflow-hidden">
+  <div class="relative box-border flex-c w-full overflow-hidden h-full">
     <!-- 左侧滚动按钮 -->
     <div v-show="showLeftArrow" class="button-arrow" @click="scroll('left')">
       <ElIcon>
@@ -16,22 +16,18 @@
       @scroll="handleScroll"
       @wheel="handleWheel"
     >
-      <div class="box-border flex-c flex-shrink-0 flex-nowrap h-15 whitespace-nowrap">
+      <div class="box-border flex-c flex-shrink-0 flex-nowrap h-full whitespace-nowrap">
         <template v-for="item in processedMenuList" :key="item.meta.title">
           <div
             v-if="!item.meta.isHide"
-            class="menu-item relative flex-shrink-0 h-10 px-3 text-sm flex-c c-p hover:text-theme"
+            class="menu-item relative flex-shrink-0 px-3 text-sm flex-c c-p h-full hover:bg-[var(--menu-active-bg)]"
             :class="{
-              'menu-item-active text-theme': item.isActive
+              'bg-[var(--menu-active-bg)]': item.isActive
             }"
             @click="handleMenuJump(item, true)"
           >
-            <ArtSvgIcon
-              :icon="item.meta.icon"
-              class="text-lg mr-1"
-              :class="item.isActive && '!text-theme'"
-            />
-            <span class="text-md" :class="item.isActive && '!text-theme'">
+            <ArtSvgIcon :icon="item.meta.icon" class="text-lg mr-1" />
+            <span class="text-md">
               {{ item.formattedTitle }}
             </span>
             <div v-if="item.meta.showBadge" class="art-badge art-badge-mixed" />
@@ -251,18 +247,10 @@
     flex: 1;
     min-width: 0;
     margin: 0 50px 0 30px;
-  }
 
-  .menu-item-active::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    width: 40px;
-    height: 2px;
-    margin: auto;
-    content: '';
-    background-color: var(--theme-color);
+    .el-scrollbar__view {
+      height: 100%;
+    }
   }
 
   @media (width <= 1440px) {

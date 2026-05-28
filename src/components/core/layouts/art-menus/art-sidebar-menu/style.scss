@@ -172,6 +172,16 @@
   .menu-model {
     display: none;
   }
+
+  .topLeftHeader {
+    height: calc(var(--base-size) / 4 * 13.5);
+    background-color: var(--main-bg-color) !important;
+
+    p {
+      line-height: calc(var(--base-size) / 4 * 13.5);
+      color: var(--menu-text-color) !important;
+    }
+  }
 }
 
 @media only screen and (width <= 800px) {
