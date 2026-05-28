@@ -13,7 +13,10 @@
       <ArtTableHeader v-model:columns="columnChecks" :loading="loading" @refresh="refreshData">
         <template #left>
           <ElSpace wrap>
-            <ElButton @click="showDialog('add')" v-ripple>新增用户</ElButton>
+            <ElButton type="primary" @click="showDialog('add')" v-ripple>新增用户</ElButton>
+            <ElButton type="warning" v-ripple>导入</ElButton>
+            <ElButton type="success" v-ripple>导出</ElButton>
+            <ElButton type="danger" v-ripple>删除</ElButton>
           </ElSpace>
         </template>
       </ArtTableHeader>

@@ -2,7 +2,7 @@
 <!-- 支持常用表单组件、自定义组件、插槽、校验、隐藏表单项 -->
 <!-- 写法同 ElementPlus 官方文档组件，把属性写在 props 里面就可以了 -->
 <template>
-  <section class="art-search-bar art-card-xs" :class="{ 'is-expanded': isExpanded }">
+  <section class="art-search-bar art-card-xs px-6.5 pt-4" :class="{ 'is-expanded': isExpanded }">
     <ElForm
       ref="formRef"
       :model="modelValue"
@@ -72,9 +72,6 @@
         <ElCol :xs="24" :sm="24" :md="span" :lg="span" :xl="span" class="action-column">
           <div class="action-buttons-wrapper" :style="actionButtonsStyle">
             <div class="form-buttons">
-              <ElButton v-if="showReset" class="reset-button" @click="handleReset" v-ripple>
-                {{ t('table.searchBar.reset') }}
-              </ElButton>
               <ElButton
                 v-if="showSearch"
                 type="primary"
@@ -83,7 +80,12 @@
                 v-ripple
                 :disabled="disabledSearch"
               >
+                <ArtSvgIcon icon="ri:search-line" class="mr-1" />
                 {{ t('table.searchBar.search') }}
+              </ElButton>
+              <ElButton v-if="showReset" class="reset-button" @click="handleReset" v-ripple>
+                <ArtSvgIcon icon="ri:refresh-line" class="mr-1" />
+                {{ t('table.searchBar.reset') }}
               </ElButton>
             </div>
             <div v-if="shouldShowExpandToggle" class="filter-toggle" @click="toggleExpand">
@@ -507,8 +509,6 @@
 
 <style lang="scss" scoped>
   .art-search-bar {
-    padding: 15px 20px 0;
-
     .action-column {
       flex: 1;
       max-width: 100%;
@@ -523,13 +523,12 @@
 
       .form-buttons {
         display: flex;
-        gap: 8px;
       }
 
       .filter-toggle {
         display: flex;
         align-items: center;
-        margin-left: 10px;
+        margin-left: 12px;
         line-height: 32px;
         color: var(--theme-color);
         cursor: pointer;
