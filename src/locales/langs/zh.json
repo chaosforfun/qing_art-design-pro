@@ -112,7 +112,8 @@
       "fastButton": {
         "title": "快捷按钮",
         "topRight": "右上角",
-        "bottomLeft": "左下角"
+        "bottomLeft": "左下角",
+        "onlyAvailable": "快捷按钮仅在垂直和双列布局可用"
       },
       "fontSize": {
         "title": "字体大小",

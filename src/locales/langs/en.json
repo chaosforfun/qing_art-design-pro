@@ -112,7 +112,8 @@
       "fastButton": {
         "title": "Fast Button",
         "topRight": "Top Right",
-        "bottomLeft": "Bottom Left"
+        "bottomLeft": "Bottom Left",
+        "onlyAvailable": "Fast Button is only available in vertical and dual menu layouts"
       },
       "fontSize": {
         "title": "Font Size",

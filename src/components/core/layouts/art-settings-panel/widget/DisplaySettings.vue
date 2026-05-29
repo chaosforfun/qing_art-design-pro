@@ -3,7 +3,11 @@
     <!-- 快捷按钮设置 -->
     <SectionTitle :title="$t('setting.display.fastButton.title')" class="mt-10" />
     <div class="flex items-center justify-center mb-4">
-      <el-radio-group v-model="fastButtonPosition" @change="handleFastButtonPositionChange">
+      <el-radio-group
+        v-model="fastButtonPosition"
+        :disabled="isFastButtonDisabled"
+        @change="handleFastButtonPositionChange"
+      >
         <el-radio value="top-right">
           {{ $t('setting.display.fastButton.topRight') }}
         </el-radio>
@@ -11,6 +15,9 @@
           {{ $t('setting.display.fastButton.bottomLeft') }}
         </el-radio>
       </el-radio-group>
+    </div>
+    <div v-if="isFastButtonDisabled" class="text-center text-sm text-gray-500 mb-4">
+      {{ $t('setting.display.fastButton.onlyAvailable') }}
     </div>
 
     <!-- 字体大小设置 -->
@@ -35,12 +42,23 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { useSettingStore } from '@/store/modules/setting'
   import { storeToRefs } from 'pinia'
+  import { MenuTypeEnum } from '@/enums/appEnum'
   import SectionTitle from './SectionTitle.vue'
 
   const settingStore = useSettingStore()
-  const { fastButtonPosition, fontSize } = storeToRefs(settingStore)
+  const { fastButtonPosition, fontSize, menuType } = storeToRefs(settingStore)
+
+  /**
+   * 判断快捷按钮设置是否禁用
+   * 在 TOP (水平) 和 TOP_LEFT (水平混合) 布局时禁用
+   * 在 LEFT (垂直) 和 DUAL_MENU (双列) 布局时可用
+   */
+  const isFastButtonDisabled = computed(() => {
+    return menuType.value === MenuTypeEnum.TOP || menuType.value === MenuTypeEnum.TOP_LEFT
+  })
 
   const handleFastButtonPositionChange = (value: string | number | boolean | undefined) => {
     if (typeof value === 'string') {
