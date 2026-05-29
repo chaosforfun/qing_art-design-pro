@@ -16,10 +16,10 @@
       <!-- <BoxStyleSettings /> -->
       <!-- 容器宽度 -->
       <!-- <ContainerSettings /> -->
-      <!-- 基础配置 -->
-      <BasicSettings />
       <!-- 显示设置 -->
       <DisplaySettings />
+      <!-- 基础配置 -->
+      <BasicSettings />
       <!-- 操作按钮 -->
       <SettingActions @close="closeDrawer" />
     </SettingDrawer>
