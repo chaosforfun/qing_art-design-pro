@@ -105,7 +105,7 @@
         display: inline-block;
         width: 50px;
         margin-right: 10px;
-        font-size: 14px;
+        font-size: calc(var(--base-size) * 0.875);
         color: #9e9e9e;
         text-align: center;
       }
@@ -120,7 +120,7 @@
         justify-content: center;
         width: 40px;
         height: 40px;
-        font-size: 20px;
+        font-size: calc(var(--base-size) * 1.25);
         line-height: 40px;
         color: #999;
         text-align: center;

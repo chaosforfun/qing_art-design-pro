@@ -111,7 +111,7 @@
 
       .title {
         margin-left: 10px;
-        font-size: 20px;
+        font-size: calc(var(--base-size) * 1.25);
         font-weight: 400;
       }
     }
@@ -133,14 +133,14 @@
       animation: slideInLeft 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 
       h1 {
-        font-size: 24px;
+        font-size: calc(var(--base-size) * 1.5);
         font-weight: 400;
         color: var(--art-gray-900) !important;
       }
 
       p {
         margin-top: 10px;
-        font-size: 14px;
+        font-size: calc(var(--base-size) * 0.875);
         color: var(--art-gray-600) !important;
       }
     }

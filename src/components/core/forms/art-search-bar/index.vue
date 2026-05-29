@@ -539,7 +539,7 @@
         }
 
         span {
-          font-size: 14px;
+          font-size: calc(var(--base-size) * 0.875);
           user-select: none;
         }
 
@@ -547,7 +547,7 @@
           display: flex;
           align-items: center;
           margin-left: 4px;
-          font-size: 14px;
+          font-size: calc(var(--base-size) * 0.875);
           transition: transform 0.2s ease;
         }
       }

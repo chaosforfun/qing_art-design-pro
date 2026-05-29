@@ -75,7 +75,7 @@
     }
 
     i {
-      font-size: 10px;
+      font-size: calc(var(--base-size) * 0.625);
       margin-left: 10px;
     }
   }
@@ -239,7 +239,7 @@
   line-height: 17px;
   padding: 0 5px;
   margin: auto;
-  font-size: 10px;
+  font-size: calc(var(--base-size) * 0.625);
   color: #fff;
   text-align: center;
   background: #fd4e4e;

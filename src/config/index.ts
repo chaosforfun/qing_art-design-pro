@@ -128,8 +128,8 @@ const appConfig: SystemConfig = {
   // 字号大小映射
   fontSizeMap: {
     [FontSizeEnum.DEFAULT]: 16,
-    [FontSizeEnum.LARGE]: 18,
-    [FontSizeEnum.EXTRA_LARGE]: 20
+    [FontSizeEnum.LARGE]: 20,
+    [FontSizeEnum.EXTRA_LARGE]: 26
   } as const,
   // 快速入口配置
   fastEnter: fastEnterConfig,

@@ -352,7 +352,7 @@
 
       i {
         padding-left: 0;
-        font-size: 14px;
+        font-size: calc(var(--base-size) * 0.875);
         color: #999;
       }
 

@@ -30,6 +30,7 @@
 .el-form-item__label {
   height: var(--el-component-custom-height) !important;
   line-height: var(--el-component-custom-height) !important;
+  font-size: var(--el-font-size-base) !important;
 }
 
 // 日期选择器
@@ -125,7 +126,7 @@ html.dark .el-card {
 
 .el-dialog__header {
   .el-dialog__title {
-    font-size: 16px;
+    font-size: var(--base-size);
   }
 }
 
@@ -168,7 +169,7 @@ html.dark .el-card {
     0 9px 28px 8px rgba(0, 0, 0, 0.05) !important;
 
   p {
-    font-size: 13px;
+    font-size: calc(var(--base-size) * 0.8125);
   }
 }
 
@@ -247,9 +248,10 @@ html.dark .el-card {
 .el-tag {
   font-weight: 500;
   transition: all 0s !important;
+  font-size: cal(var(--el-font-size-base) - 2px) !important;
 
   &.el-tag--default {
-    height: 26px !important;
+    height: 1.625rem !important;
   }
 }
 
@@ -317,7 +319,7 @@ html.dark .el-card {
 }
 
 .el-notification .el-notification__icon {
-  font-size: 22px !important;
+  font-size: calc(var(--base-size) * 1.375) !important;
 }
 
 // 修改 el-message-box 样式

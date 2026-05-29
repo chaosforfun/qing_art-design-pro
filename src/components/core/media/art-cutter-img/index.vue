@@ -258,7 +258,7 @@
 
     .title {
       padding-bottom: 10px;
-      font-size: 18px;
+      font-size: calc(var(--base-size) * 1.125);
       font-weight: 500;
     }
 
@@ -308,7 +308,7 @@
     :deep(.dockBtn) {
       height: 26px;
       padding: 0 10px;
-      font-size: 12px;
+      font-size: calc(var(--base-size) * 0.75);
       line-height: 26px;
       color: var(--el-color-primary) !important;
       background-color: var(--el-color-primary-light-9) !important;

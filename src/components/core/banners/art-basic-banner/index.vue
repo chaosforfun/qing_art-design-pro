@@ -239,7 +239,7 @@
       min-width: 80px;
       height: var(--el-component-custom-height);
       padding: 0 12px;
-      font-size: 14px;
+      font-size: calc(var(--base-size) * 0.875);
       line-height: var(--el-component-custom-height);
       text-align: center;
       cursor: pointer;

@@ -50,14 +50,14 @@
           .art-svg-icon {
             display: block;
             margin: 0 auto;
-            font-size: 20px;
+            font-size: calc(var(--base-size) * 1.25);
           }
 
           span {
             display: -webkit-box;
             width: 100%;
             overflow: hidden;
-            font-size: 12px;
+            font-size: calc(var(--base-size) * 0.75);
             text-overflow: ellipsis;
             -webkit-line-clamp: 1;
             line-clamp: 1;
@@ -151,7 +151,7 @@
       left: 58px;
       box-sizing: border-box;
       margin-left: 10px;
-      font-size: 18px;
+      font-size: calc(var(--base-size) * 1.125);
 
       &.is-dual-menu-name {
         left: 25px;

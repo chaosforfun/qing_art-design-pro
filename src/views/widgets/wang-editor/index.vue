@@ -419,7 +419,7 @@ function createEditor() {
 
   .preview-card h3 {
     margin: 0 0 16px;
-    font-size: 16px;
+    font-size: var(--base-size);
     color: var(--el-text-color-primary);
   }
 
@@ -482,7 +482,7 @@ function createEditor() {
 
   .usage-card pre code {
     font-family: Consolas, Monaco, 'Courier New', monospace;
-    font-size: 14px;
+    font-size: calc(var(--base-size) * 0.875);
     line-height: 1.5;
   }
 
@@ -493,7 +493,7 @@ function createEditor() {
 
   .toolbar-explanation h5 {
     margin: 0 0 8px;
-    font-size: 14px;
+    font-size: calc(var(--base-size) * 0.875);
     color: var(--el-text-color-regular);
   }
 
@@ -504,13 +504,13 @@ function createEditor() {
 
   .toolbar-explanation ul li {
     margin: 4px 0;
-    font-size: 13px;
+    font-size: calc(var(--base-size) * 0.8125);
     color: var(--el-text-color-regular);
   }
 
   .toolbar-explanation .note {
     margin: 8px 0 0;
-    font-size: 12px;
+    font-size: calc(var(--base-size) * 0.75);
     font-style: italic;
     color: var(--el-text-color-placeholder);
   }

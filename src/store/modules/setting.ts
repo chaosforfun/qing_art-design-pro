@@ -442,8 +442,23 @@ export const useSettingStore = defineStore('settingStore', () => {
   const setFontSize = (size: FontSizeEnum) => {
     fontSize.value = size
     const sizeValue = getFontSizeValue.value
+    // 计算相对于默认 16px 的差值
+    const defaultBaseSize = 16
+    const defaultElFontSizeBase = 14 // Element Plus 默认字体大小
+    const defaultElComponentCustomHeight = 32 // Element Plus 默认组件自定义高度
+    const diff = sizeValue - defaultBaseSize
+    // 应用字体大小设置
     document.documentElement.style.fontSize = `${sizeValue}px`
     document.documentElement.style.setProperty('--base-size', `${sizeValue}px`)
+    // 同时设置 Element Plus 的字体大小，加上相同的差值
+    document.documentElement.style.setProperty(
+      '--el-font-size-base',
+      `${defaultElFontSizeBase + diff}px`
+    )
+    document.documentElement.style.setProperty(
+      '--el-component-custom-height',
+      `${defaultElComponentCustomHeight + diff}px`
+    )
   }
 
   const saveSettings = () => {
@@ -501,8 +516,18 @@ export const useSettingStore = defineStore('settingStore', () => {
   // 初始化时应用字体大小
   const initFontSize = () => {
     const sizeValue = getFontSizeValue.value
+    // 计算相对于默认 16px 的差值
+    const defaultBaseSize = 16
+    const defaultElFontSizeBase = 14
+    const diff = sizeValue - defaultBaseSize
+    // 应用字体大小设置
     document.documentElement.style.fontSize = `${sizeValue}px`
     document.documentElement.style.setProperty('--base-size', `${sizeValue}px`)
+    // 同时设置 Element Plus 的字体大小，加上相同的差值
+    document.documentElement.style.setProperty(
+      '--el-font-size-base',
+      `${defaultElFontSizeBase + diff}px`
+    )
   }
   initFontSize()
 

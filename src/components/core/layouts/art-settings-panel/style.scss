@@ -52,7 +52,7 @@
 
         .name {
           margin-top: 10px;
-          font-size: 14px;
+          font-size: calc(var(--base-size) * 0.875);
           text-align: center;
         }
       }

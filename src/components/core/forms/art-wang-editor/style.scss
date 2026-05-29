@@ -42,13 +42,13 @@ $box-radius: calc(var(--custom-radius) / 3 + 2px);
   /* 下拉选择框元素配置 */
   .w-e-select-list ul li {
     margin-top: 5px;
-    font-size: 15px !important;
+    font-size: calc(var(--base-size) * 0.9375) !important;
     border-radius: $box-radius;
   }
 
   /* 下拉选择框 正文文字大小调整 */
   .w-e-select-list ul li:last-of-type {
-    font-size: 16px !important;
+    font-size: var(--base-size) !important;
   }
 
   /* 下拉选择框 hover 样式调整 */
