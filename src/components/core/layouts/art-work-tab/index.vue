@@ -87,17 +87,6 @@
       :border-radius="10"
       @select="handleSelect"
     />
-    <div class="flex-cc">
-      <div
-        class="flex-cc relative top-0 size-8 leading-8 text-center c-p tad-200 hover:!bg-hover-color"
-        @click="toggleFullScreen"
-      >
-        <ArtSvgIcon
-          :icon="isFullScreen ? 'ri:fullscreen-exit-line' : 'ri:fullscreen-line'"
-          class="text-lg text-g-700"
-        />
-      </div>
-    </div>
   </div>
 </template>
 
@@ -111,7 +100,6 @@
   import { useUserStore } from '@/store/modules/user'
   import { formatMenuTitle } from '@/utils/router'
   import { useSettingStore } from '@/store/modules/setting'
-  import { useTableStore } from '@/store/modules/table'
   import { MenuItemType } from '../../others/art-menu-right/index.vue'
   import { useCommon } from '@/hooks/core/useCommon'
   import { WorkTab } from '@/types'
@@ -158,15 +146,6 @@
   })
 
   const clickedPath = ref('')
-
-  /** 全屏状态 */
-  const isFullScreen = ref(false)
-
-  /** 保存原始的 overflow 样式，用于退出全屏时恢复 */
-  const originalOverflow = ref('')
-
-  /** 全屏容器类名 */
-  const fullClass = 'art-page-view'
 
   // 计算属性
   const list = computed(() => store.opened)
@@ -469,37 +448,6 @@
     }
   }
 
-  /**
-   * 切换全屏状态
-   * 进入全屏时会隐藏页面滚动条，退出时恢复原状态
-   */
-  const toggleFullScreen = () => {
-    const el = document.querySelector(`.${fullClass}`)
-    if (!el) return
-
-    isFullScreen.value = !isFullScreen.value
-
-    if (isFullScreen.value) {
-      originalOverflow.value = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
-      el.classList.add('el-full-screen')
-      useTableStore().setIsFullScreen(true)
-    } else {
-      document.body.style.overflow = originalOverflow.value
-      el.classList.remove('el-full-screen')
-      useTableStore().setIsFullScreen(false)
-    }
-  }
-
-  /**
-   * ESC键退出全屏的事件处理器
-   */
-  const handleEscapeKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && isFullScreen.value) {
-      toggleFullScreen()
-    }
-  }
-
   // 组合所有逻辑
   const { menuItems } = useContextMenu()
   const { setTransition, autoPositionTab } = useScrolling()
@@ -512,20 +460,10 @@
   onMounted(() => {
     setupEventListeners()
     autoPositionTab()
-    document.addEventListener('keydown', handleEscapeKey)
   })
 
   onUnmounted(() => {
     cleanupEventListeners()
-    document.removeEventListener('keydown', handleEscapeKey)
-
-    if (isFullScreen.value) {
-      document.body.style.overflow = originalOverflow.value
-      const el = document.querySelector(`.${fullClass}`)
-      if (el) {
-        el.classList.remove('el-full-screen')
-      }
-    }
   })
 
   // 监听器
