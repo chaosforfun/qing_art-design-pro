@@ -90,7 +90,7 @@
       </div>
       <ElScrollbar :style="scrollbarStyle">
         <ElMenu
-          :class="'el-menu-' + getMenuTheme.theme"
+          :class="{ showTitle: dualMenuShowText }"
           :collapse="!menuOpen"
           :default-active="routerPath"
           :text-color="secondLevelTextColor"
@@ -126,7 +126,7 @@
 <script setup lang="ts">
   import AppConfig from '@/config'
   import { useSettingStore } from '@/store/modules/setting'
-  import { MenuTypeEnum, MenuWidth } from '@/enums/appEnum'
+  import { MenuTypeEnum } from '@/enums/appEnum'
   import { useMenuStore } from '@/store/modules/menu'
   import { isIframe } from '@/utils/navigation'
   import { handleMenuJump } from '@/utils/navigation'
@@ -139,7 +139,8 @@
 
   const MOBILE_BREAKPOINT = 800
   const ANIMATION_DELAY = 350
-  const MENU_CLOSE_WIDTH = MenuWidth.CLOSE
+  const COLLAPSED_WITHOUT_TITLE = '64px'
+  const COLLAPSED_WITH_TITLE = '96px'
 
   const route = useRoute()
   const router = useRouter()
@@ -158,7 +159,9 @@
 
   // 菜单宽度相关
   const menuopenwidth = computed(() => getMenuOpenWidth.value)
-  const menuclosewidth = computed(() => MENU_CLOSE_WIDTH)
+  const menuclosewidth = computed(() =>
+    dualMenuShowText.value ? COLLAPSED_WITH_TITLE : COLLAPSED_WITHOUT_TITLE
+  )
 
   // 菜单类型判断
   const isTopLeftMenu = computed(() => menuType.value === MenuTypeEnum.TOP_LEFT)

@@ -32,6 +32,10 @@
         class="art-badge"
         style="right: 5px"
       />
+      <!-- 一级菜单折叠时显示标题 -->
+      <span v-if="level == 0 && !menuOpen" class="menu-name">{{
+        formatMenuTitle(item.meta.title)
+      }}</span>
 
       <template #title>
         <span class="menu-name">{{ formatMenuTitle(item.meta.title) }}</span>

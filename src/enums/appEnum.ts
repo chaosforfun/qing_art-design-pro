@@ -55,14 +55,6 @@ export enum MenuThemeEnum {
 }
 
 /**
- * 菜单宽度
- */
-export enum MenuWidth {
-  /** 收起宽度 */
-  CLOSE = '64px'
-}
-
-/**
  * 语言类型
  */
 export enum LanguageEnum {
