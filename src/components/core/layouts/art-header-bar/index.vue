@@ -129,35 +129,48 @@
         >
           <div class="breathing-dot absolute top-2 right-2 size-1.5 !bg-success rounded-full"></div>
         </ArtIconButton>
-
-        <!-- 设置按钮 -->
-        <div v-if="shouldShowSettings">
-          <ElPopover :visible="showSettingGuide" placement="bottom-start" :width="190" :offset="0">
-            <template #reference>
-              <div class="flex-cc">
-                <ArtIconButton icon="ri:settings-line" class="setting-btn" @click="openSetting" />
-              </div>
-            </template>
-            <template #default>
-              <p
-                >{{ $t('topBar.guide.title')
-                }}<span :style="{ color: systemThemeColor }"> {{ $t('topBar.guide.theme') }} </span
-                >、 <span :style="{ color: systemThemeColor }"> {{ $t('topBar.guide.menu') }} </span
-                >{{ $t('topBar.guide.description') }}
-              </p>
-            </template>
-          </ElPopover>
-        </div>
-
         <!-- 主题切换按钮 -->
         <ArtIconButton
           v-if="shouldShowThemeToggle"
           @click="themeAnimation"
           :icon="isDark ? 'ri:sun-fill' : 'ri:moon-line'"
         />
+        <!-- 快捷按钮区域 -->
+        <template v-if="!shouldHideFastButton">
+          <!-- 工具下载 -->
+          <ArtIconButton icon="ri:download-line" @click="handleToolDownload" />
 
-        <!-- 用户头像、菜单 -->
-        <ArtUserMenu />
+          <!-- 用户手册 -->
+          <ArtIconButton icon="ri:book-line" @click="handleUserManual" />
+
+          <!-- 设置按钮 -->
+          <div v-if="shouldShowSettings">
+            <ElPopover
+              :visible="showSettingGuide"
+              placement="bottom-start"
+              :width="190"
+              :offset="0"
+            >
+              <template #reference>
+                <div class="flex-cc">
+                  <ArtIconButton icon="ri:settings-line" class="setting-btn" @click="openSetting" />
+                </div>
+              </template>
+              <template #default>
+                <p
+                  >{{ $t('topBar.guide.title')
+                  }}<span :style="{ color: systemThemeColor }">
+                    {{ $t('topBar.guide.theme') }} </span
+                  >、
+                  <span :style="{ color: systemThemeColor }"> {{ $t('topBar.guide.menu') }} </span
+                  >{{ $t('topBar.guide.description') }}
+                </p>
+              </template>
+            </ElPopover>
+          </div>
+          <!-- 用户头像、菜单 -->
+          <ArtUserMenu />
+        </template>
       </div>
     </div>
 
@@ -173,7 +186,7 @@
   import { useI18n } from 'vue-i18n'
   import { useRouter } from 'vue-router'
   import { useFullscreen, useWindowSize } from '@vueuse/core'
-  import { LanguageEnum, MenuTypeEnum } from '@/enums/appEnum'
+  import { LanguageEnum, MenuTypeEnum, FastButtonPositionEnum } from '@/enums/appEnum'
   import { useSettingStore } from '@/store/modules/setting'
   import { useUserStore } from '@/store/modules/user'
   import { useMenuStore } from '@/store/modules/menu'
@@ -214,8 +227,15 @@
     fastEnterMinWidth: headerBarFastEnterMinWidth
   } = useHeaderBar()
 
-  const { menuOpen, systemThemeColor, showSettingGuide, menuType, isDark, tabStyle } =
-    storeToRefs(settingStore)
+  const {
+    menuOpen,
+    systemThemeColor,
+    showSettingGuide,
+    menuType,
+    isDark,
+    tabStyle,
+    fastButtonPosition
+  } = storeToRefs(settingStore)
 
   const { language } = storeToRefs(userStore)
   const { menuList } = storeToRefs(menuStore)
@@ -228,6 +248,14 @@
   const isDualMenu = computed(() => menuType.value === MenuTypeEnum.DUAL_MENU)
   const isTopMenu = computed(() => menuType.value === MenuTypeEnum.TOP)
   const isTopLeftMenu = computed(() => menuType.value === MenuTypeEnum.TOP_LEFT)
+
+  // 判断是否应该隐藏快捷按钮（为快捷按钮预留空间）
+  const shouldHideFastButton = computed(() => {
+    return (
+      (menuType.value === MenuTypeEnum.LEFT || menuType.value === MenuTypeEnum.DUAL_MENU) &&
+      fastButtonPosition.value === FastButtonPositionEnum.BOTTOM_LEFT
+    )
+  })
 
   const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
 
@@ -341,6 +369,20 @@
    */
   const openChat = (): void => {
     mittBus.emit('openChat')
+  }
+
+  /**
+   * 处理工具下载点击 - 打开百度
+   */
+  const handleToolDownload = () => {
+    window.open('https://www.baidu.com', '_blank')
+  }
+
+  /**
+   * 处理用户手册点击 - 打开百度
+   */
+  const handleUserManual = () => {
+    window.open('https://www.baidu.com', '_blank')
   }
 </script>
 

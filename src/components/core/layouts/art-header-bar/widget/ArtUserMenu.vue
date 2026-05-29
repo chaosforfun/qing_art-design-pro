@@ -13,7 +13,8 @@
   >
     <template #reference>
       <img
-        class="size-8.5 mr-5 c-p rounded-full max-sm:w-6.5 max-sm:h-6.5 max-sm:mr-[16px]"
+        class="size-8.5 c-p rounded-full max-sm:w-6.5 max-sm:h-6.5 max-sm:mr-[16px]"
+        :class="isLeft ? '' : 'mr-5'"
         src="@imgs/user/avatar.webp"
         alt="avatar"
       />
@@ -68,6 +69,13 @@
   import { mittBus } from '@/utils/sys'
 
   defineOptions({ name: 'ArtUserMenu' })
+
+  defineProps({
+    isLeft: {
+      type: Boolean,
+      default: false
+    }
+  })
 
   const router = useRouter()
   const { t } = useI18n()

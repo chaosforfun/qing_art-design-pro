@@ -36,7 +36,16 @@ $popup-menu-radius: 0px;
     }
   }
 }
+// 左侧菜单选中样式
+.el-menu--vertical {
+  .el-menu-item.is-active {
+    background-color: var(--second-level-active-bg);
+  }
 
+  .el-sub-menu__title:hover {
+    background-color: var(--menu-active-bg);
+  }
+}
 // 弹窗菜单项样式
 @mixin popup-menu-item {
   height: $popup-menu-height;

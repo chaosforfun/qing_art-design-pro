@@ -3,36 +3,39 @@
     <div class="break-line" :class="showText ? 'mx-1' : ''"></div>
 
     <!-- 更多菜单 -->
-    <ElPopover
-      placement="right"
-      :width="200"
-      :hide-after="0"
-      :offset="5"
-      trigger="hover"
-      :show-arrow="false"
-      popper-class="more-menu-popover"
-      popper-style="padding: 8px;"
+    <ElMenu
+      class="more-menu"
+      :popper-class="moreMenuPopperClass"
+      :collapse="true"
+      :show-timeout="50"
+      :hide-timeout="50"
     >
-      <template #reference>
-        <ArtIconButton class="switch-btn size-10" icon="ri:more-fill" />
-      </template>
-      <template #default>
-        <ul class="more-menu-list">
-          <li class="menu-item" @click="handleToolDownload">
-            <ArtSvgIcon icon="ri:download-2-line" />
-            <span>工具下载</span>
-          </li>
-          <li class="menu-item" @click="handleUserManual">
-            <ArtSvgIcon icon="ri:book-2-line" />
-            <span>用户手册</span>
-          </li>
-          <li class="menu-item" @click="handleFestivalSetting">
-            <ArtSvgIcon icon="ri:settings-3-line" />
-            <span>界面设置</span>
-          </li>
-        </ul>
-      </template>
-    </ElPopover>
+      <ElSubMenu index="more" popper-class="more-menu-popper">
+        <template #title>
+          <div class="menu-icon flex-cc">
+            <ArtSvgIcon icon="ri:more-fill" />
+          </div>
+        </template>
+        <ElMenuItem index="tool-download" @click="handleToolDownload">
+          <div class="menu-icon flex-cc">
+            <ArtSvgIcon icon="ri:download-line" />
+          </div>
+          <span class="menu-name">工具下载</span>
+        </ElMenuItem>
+        <ElMenuItem index="user-manual" @click="handleUserManual">
+          <div class="menu-icon flex-cc">
+            <ArtSvgIcon icon="ri:book-line" />
+          </div>
+          <span class="menu-name">用户手册</span>
+        </ElMenuItem>
+        <ElMenuItem index="interface-setting" @click="handleFestivalSetting">
+          <div class="menu-icon flex-cc">
+            <ArtSvgIcon icon="ri:settings-line" />
+          </div>
+          <span class="menu-name">界面设置</span>
+        </ElMenuItem>
+      </ElSubMenu>
+    </ElMenu>
 
     <!-- 切换按钮 -->
     <ArtIconButton
@@ -41,9 +44,9 @@
       @click="handleToggle"
     />
 
-    <template v-if="showText">
+    <template v-if="showFastButton">
       <!-- 用户头像、菜单 -->
-      <ArtUserMenu />
+      <ArtUserMenu isLeft />
     </template>
   </div>
 </template>
@@ -51,6 +54,9 @@
 <script setup lang="ts">
   import ArtUserMenu from '@/components/core/layouts/art-header-bar/widget/ArtUserMenu.vue'
   import { mittBus } from '@/utils/sys'
+  import { useSettingStore } from '@/store/modules/setting'
+  import { storeToRefs } from 'pinia'
+  const settingStore = useSettingStore()
 
   defineProps<{
     showText: boolean
@@ -63,6 +69,11 @@
   const handleToggle = () => {
     emit('toggle')
   }
+
+  const { fastButtonPosition } = storeToRefs(settingStore)
+  const showFastButton = computed(() => fastButtonPosition.value === 'bottom-left')
+
+  const moreMenuPopperClass = computed(() => 'more-menu-popper')
 
   /**
    * 处理工具下载点击 - 打开百度
@@ -106,27 +117,25 @@
       margin-bottom: 8px;
       color: var(--first-level-icon-color);
     }
-  }
 
-  .more-menu-list {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
+    :deep(.more-menu) {
+      background: transparent;
+      border: none;
 
-  .menu-item {
-    @apply flex items-center p-2 mb-2 select-none rounded-md cursor-pointer last:mb-0;
+      --el-menu-text-color: var(--menu-text-color);
 
-    span {
-      @apply text-sm;
-    }
+      .el-sub-menu.is-active,
+      .el-sub-menu.is-active .el-sub-menu__title {
+        background: unset;
+      }
 
-    .art-svg-icon {
-      @apply mr-2 text-base;
-    }
+      .el-sub-menu__title {
+        justify-content: center;
 
-    &:hover {
-      background-color: var(--art-gray-200);
+        .menu-icon {
+          margin-right: 0;
+        }
+      }
     }
   }
 </style>

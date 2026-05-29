@@ -73,3 +73,13 @@ export enum ContainerWidthEnum {
   /** 固定宽度 */
   BOXED = '1200px'
 }
+
+/**
+ * 快捷按钮位置
+ */
+export enum FastButtonPositionEnum {
+  /** 顶部右侧 */
+  TOP_RIGHT = 'top-right',
+  /** 底部左侧 */
+  BOTTOM_LEFT = 'bottom-left'
+}

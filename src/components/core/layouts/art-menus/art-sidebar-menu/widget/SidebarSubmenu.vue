@@ -125,8 +125,11 @@
   const isNavigableRoute = (item: AppRouteRecord): boolean => {
     return !!(
       !item.meta.isHide &&
-      ((item.path && item.path.trim()) || item.meta.link || item.meta.isIframe === true) &&
-      (item.component || item.meta.link || item.meta.isIframe === true)
+      ((item.path && item.path.trim()) ||
+        item.meta.link ||
+        item.meta.isIframe === true ||
+        item.meta.action) &&
+      (item.component || item.meta.link || item.meta.isIframe === true || item.meta.action)
     )
   }
 

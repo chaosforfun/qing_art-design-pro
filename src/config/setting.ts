@@ -21,7 +21,13 @@
  */
 
 import AppConfig from '@/config'
-import { SystemThemeEnum, MenuThemeEnum, MenuTypeEnum, ContainerWidthEnum } from '@/enums/appEnum'
+import {
+  SystemThemeEnum,
+  MenuThemeEnum,
+  MenuTypeEnum,
+  ContainerWidthEnum,
+  FastButtonPositionEnum
+} from '@/enums/appEnum'
 
 /**
  * 系统设置默认值配置
@@ -84,7 +90,7 @@ export const SETTING_DEFAULT_CONFIG = {
   /** 节日日期 */
   festivalDate: '',
   /** 快捷按钮位置 */
-  fastButtonPosition: 'top-right',
+  fastButtonPosition: FastButtonPositionEnum.TOP_RIGHT,
   /** 字体大小 (0=默认, 1=大号, 2=超大号) */
   fontSize: 0
 }

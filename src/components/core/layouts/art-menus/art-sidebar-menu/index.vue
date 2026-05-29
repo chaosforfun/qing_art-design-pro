@@ -126,7 +126,7 @@
 <script setup lang="ts">
   import AppConfig from '@/config'
   import { useSettingStore } from '@/store/modules/setting'
-  import { MenuTypeEnum } from '@/enums/appEnum'
+  import { MenuTypeEnum, FastButtonPositionEnum } from '@/enums/appEnum'
   import { useMenuStore } from '@/store/modules/menu'
   import { isIframe } from '@/utils/navigation'
   import { handleMenuJump } from '@/utils/navigation'
@@ -146,8 +146,15 @@
   const router = useRouter()
   const settingStore = useSettingStore()
 
-  const { getMenuOpenWidth, menuType, uniqueOpened, dualMenuShowText, menuOpen, getMenuTheme } =
-    storeToRefs(settingStore)
+  const {
+    getMenuOpenWidth,
+    menuType,
+    uniqueOpened,
+    dualMenuShowText,
+    menuOpen,
+    getMenuTheme,
+    fastButtonPosition
+  } = storeToRefs(settingStore)
 
   // 组件内部状态
   const defaultOpenedMenus = ref<string[]>([])
@@ -177,13 +184,15 @@
   const firstLevelMenuPath = computed(() => route.matched[0]?.path)
   const routerPath = computed(() => String(route.meta.activePath || route.path))
 
+  // 获取 menu store
+  const menuStore = useMenuStore()
+
   // 菜单数据
   const firstLevelMenus = computed(() => {
-    return useMenuStore().menuList.filter((menu) => !menu.meta.isHide)
+    return menuStore.menuList.filter((menu) => !menu.meta.isHide)
   })
 
   const menuList = computed(() => {
-    const menuStore = useMenuStore()
     const allMenus = menuStore.menuList
 
     // 如果不是顶部左侧菜单或双列菜单，直接返回完整菜单列表
@@ -332,23 +341,39 @@
   })
 
   /**
-   * 监听菜单开关状态变化
+   * 监听菜单开关状态和快捷按钮位置变化
    */
-  watch(menuOpen, (isMenuOpen: boolean) => {
-    if (!isMobileScreen.value) {
-      // 大屏幕设备上，模态框始终隐藏
-      showMobileModal.value = false
-    } else {
-      // 小屏幕设备上，根据菜单状态控制模态框
-      if (isMenuOpen) {
-        // 菜单打开时立即显示模态框
-        showMobileModal.value = true
+  watch(
+    [menuOpen, fastButtonPosition, menuType],
+    ([isMenuOpen, currentFastButtonPosition, currentMenuType]) => {
+      // 只有垂直布局、菜单展开、且快捷按钮位置为bottom-left时，才添加更多菜单
+      if (
+        isMenuOpen &&
+        currentMenuType === MenuTypeEnum.LEFT &&
+        currentFastButtonPosition === FastButtonPositionEnum.BOTTOM_LEFT
+      ) {
+        menuStore.addMoreMenu()
       } else {
-        // 菜单关闭时延迟隐藏模态框，确保动画完成
-        delayHideMobileModal()
+        // 其他情况都移除更多菜单
+        menuStore.removeMoreMenu()
       }
-    }
-  })
+
+      if (!isMobileScreen.value) {
+        // 大屏幕设备上，模态框始终隐藏
+        showMobileModal.value = false
+      } else {
+        // 小屏幕设备上，根据菜单状态控制模态框
+        if (isMenuOpen) {
+          // 菜单打开时立即显示模态框
+          showMobileModal.value = true
+        } else {
+          // 菜单关闭时延迟隐藏模态框，确保动画完成
+          delayHideMobileModal()
+        }
+      }
+    },
+    { immediate: true } // 立即执行一次，初始化状态
+  )
 </script>
 
 <style lang="scss" scoped>

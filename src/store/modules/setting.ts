@@ -35,7 +35,13 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { MenuThemeType } from '@/types/store'
 import AppConfig from '@/config'
-import { SystemThemeEnum, MenuThemeEnum, MenuTypeEnum, ContainerWidthEnum } from '@/enums/appEnum'
+import {
+  SystemThemeEnum,
+  MenuThemeEnum,
+  MenuTypeEnum,
+  ContainerWidthEnum,
+  FastButtonPositionEnum
+} from '@/enums/appEnum'
 import { setElementThemeColor } from '@/utils/ui'
 import { useCeremony } from '@/hooks/core/useCeremony'
 import { StorageConfig } from '@/utils'
@@ -413,9 +419,9 @@ export const useSettingStore = defineStore('settingStore', () => {
 
   /**
    * 设置快捷按钮位置
-   * @param position 位置 ('top-right' | 'bottom-left')
+   * @param position 位置
    */
-  const setFastButtonPosition = (position: string) => {
+  const setFastButtonPosition = (position: FastButtonPositionEnum) => {
     fastButtonPosition.value = position
   }
 

@@ -10,6 +10,7 @@
  * - iframe 页面跳转支持
  * - 递归查找并跳转到第一个可见的子菜单
  * - 智能判断跳转目标类型（外部链接/内部路由）
+ * - 支持自定义 action 处理
  *
  * @module utils/navigation/jump
  * @author Art Design Pro Team
@@ -17,10 +18,18 @@
 import { AppRouteRecord } from '@/types/router'
 import { router } from '@/router'
 import { isNavigableMenuItem } from './route'
+import { mittBus } from '@/utils/sys'
 
 // 打开外部链接
 export const openExternalLink = (link: string) => {
   window.open(link, '_blank')
+}
+
+// 支持的 actions 映射
+const actionHandlers: Record<string, () => void> = {
+  openSetting: () => {
+    mittBus.emit('openSetting')
+  }
 }
 
 /**
@@ -30,8 +39,13 @@ export const openExternalLink = (link: string) => {
  * @returns
  */
 export const handleMenuJump = (item: AppRouteRecord, jumpToFirst: boolean = false) => {
+  // 首先检查是否有自定义 action
+  const { action, link, isIframe } = item.meta
+  if (action && actionHandlers[action]) {
+    return actionHandlers[action]()
+  }
+
   // 处理外部链接
-  const { link, isIframe } = item.meta
   if (link && !isIframe) {
     return openExternalLink(link)
   }
@@ -56,6 +70,11 @@ export const handleMenuJump = (item: AppRouteRecord, jumpToFirst: boolean = fals
   // 如果子菜单都不可见，则回退到父级页面自身。
   if (!firstChild) {
     return router.push(item.path)
+  }
+
+  // 检查第一个子菜单是否有自定义 action
+  if (firstChild.meta?.action && actionHandlers[firstChild.meta.action]) {
+    return actionHandlers[firstChild.meta.action]()
   }
 
   // 如果第一个子菜单是外部链接则打开新窗口

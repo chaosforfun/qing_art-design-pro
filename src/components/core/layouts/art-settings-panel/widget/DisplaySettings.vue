@@ -8,11 +8,11 @@
         :disabled="isFastButtonDisabled"
         @change="handleFastButtonPositionChange"
       >
-        <el-radio value="top-right">
-          {{ $t('setting.display.fastButton.topRight') }}
-        </el-radio>
-        <el-radio value="bottom-left">
+        <el-radio :value="FastButtonPositionEnum.BOTTOM_LEFT">
           {{ $t('setting.display.fastButton.bottomLeft') }}
+        </el-radio>
+        <el-radio :value="FastButtonPositionEnum.TOP_RIGHT">
+          {{ $t('setting.display.fastButton.topRight') }}
         </el-radio>
       </el-radio-group>
     </div>
@@ -45,7 +45,7 @@
   import { computed } from 'vue'
   import { useSettingStore } from '@/store/modules/setting'
   import { storeToRefs } from 'pinia'
-  import { MenuTypeEnum } from '@/enums/appEnum'
+  import { MenuTypeEnum, FastButtonPositionEnum } from '@/enums/appEnum'
   import SectionTitle from './SectionTitle.vue'
 
   const settingStore = useSettingStore()
@@ -60,10 +60,8 @@
     return menuType.value === MenuTypeEnum.TOP || menuType.value === MenuTypeEnum.TOP_LEFT
   })
 
-  const handleFastButtonPositionChange = (value: string | number | boolean | undefined) => {
-    if (typeof value === 'string') {
-      settingStore.setFastButtonPosition(value)
-    }
+  const handleFastButtonPositionChange = (value: FastButtonPositionEnum) => {
+    settingStore.setFastButtonPosition(value)
   }
 
   const handleFontSizeChange = (value: number | number[]) => {
