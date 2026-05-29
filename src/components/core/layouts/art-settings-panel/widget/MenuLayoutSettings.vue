@@ -1,17 +1,20 @@
 <template>
   <div v-if="width > 1000">
     <SectionTitle :title="$t('setting.menuType.title')" />
-    <div class="setting-box-wrap">
+    <div class="setting-box-wrap flex flex-wrap gap-5.5 justify-between">
       <div
-        class="setting-item"
+        class="setting-item w-auto! mr-0!"
         v-for="(item, index) in configOptions.menuLayoutList"
         :key="item.value"
         @click="switchMenuLayouts(item.value)"
       >
-        <div class="box" :class="{ 'is-active': item.value === menuType, 'mt-16': index > 2 }">
+        <div
+          class="box w-[124px]! h-[84px]!"
+          :class="{ 'is-active': item.value === menuType, 'mt-16': index > 2 }"
+        >
           <img :src="item.img" />
         </div>
-        <p class="name">{{ $t(`setting.menuType.list[${index}]`) }}</p>
+        <p class="name">{{ item.name }}</p>
       </div>
     </div>
   </div>

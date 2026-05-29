@@ -68,10 +68,14 @@ const appConfig: SystemConfig = {
   ],
   // 菜单布局列表
   menuLayoutList: [
-    { name: 'Left', value: MenuTypeEnum.LEFT, img: configImages.menuLayouts.vertical },
-    { name: 'Top', value: MenuTypeEnum.TOP, img: configImages.menuLayouts.horizontal },
-    { name: 'Mixed', value: MenuTypeEnum.TOP_LEFT, img: configImages.menuLayouts.mixed },
-    { name: 'Dual Column', value: MenuTypeEnum.DUAL_MENU, img: configImages.menuLayouts.dualColumn }
+    {
+      name: '双列',
+      value: MenuTypeEnum.DUAL_MENU,
+      img: configImages.menuLayouts.dualColumn
+    },
+    { name: '垂直', value: MenuTypeEnum.LEFT, img: configImages.menuLayouts.vertical },
+    { name: '水平', value: MenuTypeEnum.TOP, img: configImages.menuLayouts.horizontal },
+    { name: '水平混合', value: MenuTypeEnum.TOP_LEFT, img: configImages.menuLayouts.mixed }
   ],
   // 菜单主题列表
   themeList: [

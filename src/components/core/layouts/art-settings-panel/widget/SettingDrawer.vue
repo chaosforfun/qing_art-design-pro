@@ -1,7 +1,7 @@
 <template>
   <div class="setting-drawer">
     <ElDrawer
-      size="300px"
+      size="380px"
       v-model="visible"
       :lock-scroll="true"
       :with-header="false"
