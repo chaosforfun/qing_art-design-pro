@@ -22,6 +22,10 @@
 
   defineOptions({ name: 'SettingActions' })
 
+  const emit = defineEmits<{
+    close: []
+  }>()
+
   const { t } = useI18n()
   const settingStore = useSettingStore()
   const { switchThemeStyles } = useTheme()
@@ -37,6 +41,7 @@
           message: t('setting.actions.saveSuccess'),
           duration: 3000
         })
+        emit('close')
       } else {
         ElMessage.error(t('setting.actions.saveFailed'))
       }
@@ -123,6 +128,10 @@
       // 节日相关
       settingStore.setFestivalDate(config.festivalDate)
       settingStore.setholidayFireworksLoaded(config.holidayFireworksLoaded)
+
+      // 显示相关设置
+      settingStore.setFastButtonPosition(config.fastButtonPosition)
+      settingStore.setFontSize(config.fontSize)
 
       settingStore.clearSettings()
       location.reload()

@@ -107,6 +107,19 @@
       "saveSuccess": "Settings saved successfully",
       "saveFailed": "Save failed, please try again",
       "resetFailed": "Reset failed, please refresh the page and try again"
+    },
+    "display": {
+      "fastButton": {
+        "title": "Fast Button",
+        "topRight": "Top Right",
+        "bottomLeft": "Bottom Left"
+      },
+      "fontSize": {
+        "title": "Font Size",
+        "default": "Default",
+        "large": "Large",
+        "extraLarge": "Extra Large"
+      }
     }
   },
   "notice": {

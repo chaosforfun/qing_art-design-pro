@@ -161,6 +161,14 @@ export const useSettingStore = defineStore('settingStore', () => {
   /** 节日日期 */
   const festivalDate = ref(getSettingValue('festivalDate', ''))
 
+  // 显示相关设置
+  /** 快捷按钮位置 */
+  const fastButtonPosition = ref(
+    getSettingValue('fastButtonPosition', SETTING_DEFAULT_CONFIG.fastButtonPosition)
+  )
+  /** 字体大小 (0=默认, 1=大号, 2=超大号) */
+  const fontSize = ref(getSettingValue('fontSize', SETTING_DEFAULT_CONFIG.fontSize))
+
   /**
    * 获取菜单主题
    * 根据当前主题类型和暗色模式返回对应的主题配置
@@ -403,6 +411,22 @@ export const useSettingStore = defineStore('settingStore', () => {
     dualMenuShowText.value = show
   }
 
+  /**
+   * 设置快捷按钮位置
+   * @param position 位置 ('top-right' | 'bottom-left')
+   */
+  const setFastButtonPosition = (position: string) => {
+    fastButtonPosition.value = position
+  }
+
+  /**
+   * 设置字体大小
+   * @param size 字体大小级别 (0=默认, 1=大号, 2=超大号)
+   */
+  const setFontSize = (size: number) => {
+    fontSize.value = size
+  }
+
   const saveSettings = () => {
     try {
       const settingsToSave = {
@@ -432,9 +456,10 @@ export const useSettingStore = defineStore('settingStore', () => {
         boxBorderMode: boxBorderMode.value,
         pageTransition: pageTransition.value,
         tabStyle: tabStyle.value,
-
         containerWidth: containerWidth.value,
-        festivalDate: festivalDate.value
+        festivalDate: festivalDate.value,
+        fastButtonPosition: fastButtonPosition.value,
+        fontSize: fontSize.value
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settingsToSave))
       return true
@@ -483,6 +508,8 @@ export const useSettingStore = defineStore('settingStore', () => {
     festivalDate,
     dualMenuShowText,
     containerWidth,
+    fastButtonPosition,
+    fontSize,
     getMenuTheme,
     isDark,
     getMenuOpenWidth,
@@ -515,6 +542,8 @@ export const useSettingStore = defineStore('settingStore', () => {
     setShowFestivalText,
     setFestivalDate,
     setDualMenuShowText,
+    setFastButtonPosition,
+    setFontSize,
     saveSettings,
     clearSettings
   }

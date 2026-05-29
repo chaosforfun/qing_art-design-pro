@@ -107,6 +107,19 @@
       "saveSuccess": "设置已保存",
       "saveFailed": "保存失败，请重试",
       "resetFailed": "重置失败，请刷新页面后重试"
+    },
+    "display": {
+      "fastButton": {
+        "title": "快捷按钮",
+        "topRight": "右上角",
+        "bottomLeft": "左下角"
+      },
+      "fontSize": {
+        "title": "字体大小",
+        "default": "默认",
+        "large": "大号",
+        "extraLarge": "超大号"
+      }
     }
   },
   "notice": {

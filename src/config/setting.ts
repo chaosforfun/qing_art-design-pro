@@ -82,7 +82,11 @@ export const SETTING_DEFAULT_CONFIG = {
   /** 容器宽度 */
   containerWidth: ContainerWidthEnum.FULL,
   /** 节日日期 */
-  festivalDate: ''
+  festivalDate: '',
+  /** 快捷按钮位置 */
+  fastButtonPosition: 'top-right',
+  /** 字体大小 (0=默认, 1=大号, 2=超大号) */
+  fontSize: 0
 }
 
 /**

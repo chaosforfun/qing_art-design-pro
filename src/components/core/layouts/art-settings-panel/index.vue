@@ -18,8 +18,10 @@
       <!-- <ContainerSettings /> -->
       <!-- 基础配置 -->
       <BasicSettings />
+      <!-- 显示设置 -->
+      <DisplaySettings />
       <!-- 操作按钮 -->
-      <SettingActions />
+      <SettingActions @close="closeDrawer" />
     </SettingDrawer>
   </div>
 </template>
@@ -36,6 +38,7 @@
   // import BoxStyleSettings from './widget/BoxStyleSettings.vue'
   // import ContainerSettings from './widget/ContainerSettings.vue'
   import BasicSettings from './widget/BasicSettings.vue'
+  import DisplaySettings from './widget/DisplaySettings.vue'
   import SettingActions from './widget/SettingActions.vue'
 
   defineOptions({ name: 'ArtSettingsPanel' })
