@@ -40,7 +40,8 @@ import {
   MenuThemeEnum,
   MenuTypeEnum,
   ContainerWidthEnum,
-  FastButtonPositionEnum
+  FastButtonPositionEnum,
+  FontSizeEnum
 } from '@/enums/appEnum'
 import { setElementThemeColor } from '@/utils/ui'
 import { useCeremony } from '@/hooks/core/useCeremony'
@@ -172,8 +173,17 @@ export const useSettingStore = defineStore('settingStore', () => {
   const fastButtonPosition = ref(
     getSettingValue('fastButtonPosition', SETTING_DEFAULT_CONFIG.fastButtonPosition)
   )
-  /** 字体大小 (0=默认, 1=大号, 2=超大号) */
+  /** 字体大小 */
   const fontSize = ref(getSettingValue('fontSize', SETTING_DEFAULT_CONFIG.fontSize))
+
+  /**
+   * 获取实际字体大小值
+   * 根据枚举值从配置中获取对应的像素值
+   */
+  const getFontSizeValue = computed((): number => {
+    const sizeMap = AppConfig.fontSizeMap
+    return sizeMap[fontSize.value] ?? sizeMap[FontSizeEnum.DEFAULT]
+  })
 
   /**
    * 获取菜单主题
@@ -427,10 +437,13 @@ export const useSettingStore = defineStore('settingStore', () => {
 
   /**
    * 设置字体大小
-   * @param size 字体大小级别 (0=默认, 1=大号, 2=超大号)
+   * @param size 字体大小枚举值
    */
-  const setFontSize = (size: number) => {
+  const setFontSize = (size: FontSizeEnum) => {
     fontSize.value = size
+    const sizeValue = getFontSizeValue.value
+    document.documentElement.style.fontSize = `${sizeValue}px`
+    document.documentElement.style.setProperty('--base-size', `${sizeValue}px`)
   }
 
   const saveSettings = () => {
@@ -485,6 +498,14 @@ export const useSettingStore = defineStore('settingStore', () => {
     }
   }
 
+  // 初始化时应用字体大小
+  const initFontSize = () => {
+    const sizeValue = getFontSizeValue.value
+    document.documentElement.style.fontSize = `${sizeValue}px`
+    document.documentElement.style.setProperty('--base-size', `${sizeValue}px`)
+  }
+  initFontSize()
+
   return {
     menuType,
     menuOpenWidth,
@@ -516,6 +537,7 @@ export const useSettingStore = defineStore('settingStore', () => {
     containerWidth,
     fastButtonPosition,
     fontSize,
+    getFontSizeValue,
     getMenuTheme,
     isDark,
     getMenuOpenWidth,

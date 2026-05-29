@@ -28,7 +28,7 @@
  * @author Art Design Pro Team
  */
 
-import { MenuThemeEnum, MenuTypeEnum, SystemThemeEnum } from '@/enums/appEnum'
+import { MenuThemeEnum, MenuTypeEnum, SystemThemeEnum, FontSizeEnum } from '@/enums/appEnum'
 import { SystemConfig } from '@/types/config'
 import { configImages } from './assets/images'
 import fastEnterConfig from './modules/fastEnter'
@@ -125,6 +125,12 @@ const appConfig: SystemConfig = {
   ],
   // 系统主色
   systemMainColor: ['#377DFF'] as const,
+  // 字号大小映射
+  fontSizeMap: {
+    [FontSizeEnum.DEFAULT]: 16,
+    [FontSizeEnum.LARGE]: 18,
+    [FontSizeEnum.EXTRA_LARGE]: 20
+  } as const,
   // 快速入口配置
   fastEnter: fastEnterConfig,
   // 顶部栏功能配置

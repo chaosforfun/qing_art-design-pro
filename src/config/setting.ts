@@ -26,7 +26,8 @@ import {
   MenuThemeEnum,
   MenuTypeEnum,
   ContainerWidthEnum,
-  FastButtonPositionEnum
+  FastButtonPositionEnum,
+  FontSizeEnum
 } from '@/enums/appEnum'
 
 /**
@@ -91,8 +92,8 @@ export const SETTING_DEFAULT_CONFIG = {
   festivalDate: '',
   /** 快捷按钮位置 */
   fastButtonPosition: FastButtonPositionEnum.TOP_RIGHT,
-  /** 字体大小 (0=默认, 1=大号, 2=超大号) */
-  fontSize: 0
+  /** 字体大小 */
+  fontSize: FontSizeEnum.DEFAULT
 }
 
 /**

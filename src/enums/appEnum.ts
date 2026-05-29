@@ -83,3 +83,15 @@ export enum FastButtonPositionEnum {
   /** 底部左侧 */
   BOTTOM_LEFT = 'bottom-left'
 }
+
+/**
+ * 字体大小
+ */
+export enum FontSizeEnum {
+  /** 默认 */
+  DEFAULT = 0,
+  /** 大号 */
+  LARGE = 1,
+  /** 超大号 */
+  EXTRA_LARGE = 2
+}

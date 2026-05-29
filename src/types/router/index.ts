@@ -43,6 +43,8 @@ export interface RouteMeta extends Record<string | number | symbol, unknown> {
   link?: string
   /** 是否为iframe */
   isIframe?: boolean
+  /** 操作列表 */
+  action?: string
   /** 是否缓存 */
   keepAlive?: boolean
   /** 操作权限 */

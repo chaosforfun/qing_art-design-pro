@@ -45,7 +45,7 @@
   import { computed } from 'vue'
   import { useSettingStore } from '@/store/modules/setting'
   import { storeToRefs } from 'pinia'
-  import { MenuTypeEnum, FastButtonPositionEnum } from '@/enums/appEnum'
+  import { MenuTypeEnum, FastButtonPositionEnum, FontSizeEnum } from '@/enums/appEnum'
   import SectionTitle from './SectionTitle.vue'
 
   const settingStore = useSettingStore()
@@ -60,13 +60,13 @@
     return menuType.value === MenuTypeEnum.TOP || menuType.value === MenuTypeEnum.TOP_LEFT
   })
 
-  const handleFastButtonPositionChange = (value: FastButtonPositionEnum) => {
-    settingStore.setFastButtonPosition(value)
+  const handleFastButtonPositionChange = (value: string | number | boolean | undefined) => {
+    settingStore.setFastButtonPosition(value as FastButtonPositionEnum)
   }
 
   const handleFontSizeChange = (value: number | number[]) => {
     if (typeof value === 'number') {
-      settingStore.setFontSize(value)
+      settingStore.setFontSize(value as FontSizeEnum)
     }
   }
 </script>

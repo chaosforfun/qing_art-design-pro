@@ -151,6 +151,8 @@ export function initializeTheme() {
 
     // 设置主题颜色
     setElementThemeColor(settingStore.systemThemeColor)
+    // 设置字体大小
+    settingStore.setFontSize(settingStore.fontSize)
   }
 
   // 应用主题
