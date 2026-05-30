@@ -1,29 +1,63 @@
-## 代码规范
+# 开发流程
 
-## 开发流程
-
-- 先熟悉代码规范，包括 ESLint 规范和 Prettier 规范，再熟悉原有代码结构与实现方式。
+- 先熟悉代码规范，再熟悉原有代码结构与实现方式。
 - 非重构代码时，参照原有代码的实现方式，避免引入新的问题。
 - 代码完成后自测，但不要进行代码提交。
 
-## 代码规范
+## 代码格式用 Prettier 和 ESLint 规范，保持代码格式一致
+
+## 命名规范
+
+- 常规命名采用驼峰命名法，例如 `getOrder`、`delOrder`、`createOrder`、`updateOrder` 等。
+- 枚举值采用大写命名法，例如 `USER_ROLE_ADMIN`、`USER_ROLE_USER` 等。
 
 ### Prettier 规范
 
-- 遵循项目中的 Prettier 规范，保持代码格式一致
-- 使用 IDE 的 Prettier 插件自动格式化代码
+- 行宽 : 100 字符
+- 缩进 : 2 个空格，不使用 tab
+- 引号 : 使用单引号
+- 分号 : 语句末尾不加分号
+- 尾随逗号 : 使用尾随逗号
+- Vue 文件 : script 和 style 标签需要缩进
+- 箭头函数 : 始终使用括号包裹参数
 
-### 提交前检查
+### ESLint 规范
 
-4. ✅ 确保提交消息符合 Conventional Commits 规范
+- 使用 TypeScript 和 Vue 的推荐配置
+- 禁用 @typescript-eslint/no-explicit-any - 允许使用 any 类型
+- 禁用 vue/multi-word-component-names - 允许单单词组件名
+- 限制空行数最多 1 行
+- 禁止使用 var ，必须使用 let 或 const
 
-## 主题
+### 代码注释规范
+
+- 文件顶部 : 使用 JSDoc 风格的多行注释，说明文件功能、主要功能、作者等
+- 函数 : 使用 JSDoc 注释，说明功能、参数、返回值
+- 行内注释 : 说明代码的意图和原因
+
+## Git提交遵循 Conventional Commits 规范，使用 commitlint.config.cjs 配置，支持的提交类型：
+
+- feat : 新增功能
+- fix : 修复缺陷
+- docs : 文档变更
+- style : 代码格式调整
+- refactor : 代码重构
+- perf : 性能优化
+- test : 测试相关
+- build : 构建流程/依赖变更
+- ci : CI 配置修改
+- revert : 回滚提交
+- chore : 构建工具/库的更改
+- wip : 进行中的工作
+
+# 项目说明
+
+## 样式主题
 
 - 当前项目支持动态切换主题主题文件：`src/assets/styles/custom/theme.scss`
 - 所有的样式修改尽量在主题文件中有对应的变量修改，避免直接修改样式。所有的主题变量都要添加注释，说明变量的作用。
 - 修改 Tailwind 样式：通过在 `:root` 中重新定义对应的 CSS 变量（如 `--art-gray-*`）可以全局覆盖 Tailwind 颜色类的颜色值。
-
-# 项目说明
+- 能用 Tailwind 样式类的优先使用 Tailwind 样式类，避免直接修改样式。
 
 ## 项目结构
 
@@ -216,11 +250,74 @@
 └── vite.config.ts              # Vite 配置文件
 ```
 
-## 组件库
+## 组件规范
 
-项目组件库使用 Element Plus 提供强大支持，覆盖了 80% 的常用组件，同时系统内置了丰富的组件、模板，方便快速开发。系统组件图标库图标选择器图像裁剪 Excel 导入导出视频播放器数字滚动富文本编辑器水印右键菜单二维码拖拽文字滚动礼花效果系统模板卡片横幅图表地图聊天日历定价
+项目组件库使用 Element Plus 提供强大支持，覆盖了 80% 的常用组件，同时系统内置了丰富的组件、模板，方便快速开发。
 
-## 图标
+### 组件开发
+
+组件文件夹和组件命名采用驼峰命名法，例如 `ArtSvgIcon`、`ArtTable` 等。
+
+推荐写法 business/LeftBottomTool.vue
+
+不推荐 business/LeftBottomTool/index.vue
+
+项目新加页面组件放在 views/abc 目录下。以模块为单位组织组件，每个模块一个目录。
+
+命名推荐写法 views/abc/User/User.vue，相关组件放在 views/abc/User/components 目录下。
+
+### 组件分类
+
+- business/ : 业务组件，与具体业务相关，项目中开发的组件都放在这个目录下。
+- core/ : 核心组件，系统级通用组件库，包括：
+- banners: 横幅组件
+- base: 基础组件
+- cards: 卡片组件
+- charts: 图表组件
+- forms: 表单组件
+- layouts: 布局组件
+- media: 媒体组件
+- tables: 表格组件
+- text-effect: 文本特效组件
+- widget: 小部件组件
+
+## 状态管理
+
+项目使用 Pinia 作为状态管理库，配合 pinia-plugin-persistedstate 插件实现数据持久化。
+
+### store目录结构
+
+```
+src/store/
+├── index.ts              # Store 入口和配置
+└── modules/              # Store 模块
+    ├── user.ts           # 用户状态管理
+    ├── setting.ts        # 系统设置状态管理
+    ├── menu.ts           # 菜单状态管理
+    ├── worktab.ts        # 工作标签页状态管理
+    └── table.ts          # 表格状态管理
+```
+
+### 相关store规范
+
+- Store 函数命名： use{ModuleName}Store （如 useUserStore ）
+- Store ID： {moduleName}Store （如 userStore ）
+- 使用 Setup Store 语法（Composition API 风格）
+- 每个状态变量添加 JSDoc 注释说明用途
+
+## 接口规范
+
+- 所有api接口定义在 src/api 目录下，文件名称与后端模块名称一致，一个模块一个文件。
+- 具体api接口命名以`Api`结尾，例如 `getOrderApi`、`delOrderApi`、`createOrderApi`、`updateOrderApi` 等。
+- 所有api接口调用都通过@/utils/http 中提供的RESTful函数实现。 utils/http 封装了统一的接口鉴权，错误处理，加解密等功能。
+
+## 项目配置项
+
+项目中有很多自定义配置项，可以调整项目默认行为。
+
+所有配置项定义在 src/config/index.ts 中。src/config/setting.ts 是默认配置。后续添加新的配置项时，需要在 src/config/setting.ts 中添加对应的配置项。
+
+## 图标规范
 
 推荐图标库为确保系统图标风格统一，项目全部采用 Remix Icon 图标库：
 
